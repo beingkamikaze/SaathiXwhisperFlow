@@ -324,13 +324,13 @@ body.no-en .sub-en { display: none; }
 }
 
 /* ---------- Language pickers ---------- */
-.lang-seg { display: flex; background: rgba(30, 27, 75, .08); border-radius: 999px; padding: 3px; gap: 2px; }
-.lang-seg button { flex: 1; border: 0; border-radius: 999px; background: transparent; padding: 7px 8px; font: 700 14px var(--display); color: var(--muted); }
+.lang-seg { display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(30, 27, 75, .08); border-radius: 999px; padding: 4px; gap: 4px; }
+.lang-seg button { min-width: 0; border: 0; border-radius: 999px; background: transparent; padding: 8px 6px; font: 700 14px/1.2 var(--display); color: var(--muted); text-align: center; white-space: nowrap; }
 .lang-seg button.on { background: var(--saathi); color: #fff; box-shadow: 0 2px 6px rgba(30, 27, 75, .25); }
-.lang-pick { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
-.lang-pick > span { flex: none; font-size: 13px; color: #c7c4f0; }
-.lang-pick .lang-seg { flex: 1; background: rgba(255, 255, 255, .1); }
-.lang-pick .lang-seg button { color: #e4e2fb; }
+.lang-pick { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 0 0 14px; }
+.lang-pick > span { font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #c7c4f0; text-align: center; }
+.lang-pick .lang-seg { background: rgba(255, 255, 255, .1); }
+.lang-pick .lang-seg button { color: #e4e2fb; font-size: 15px; }
 .lang-pick .lang-seg button.on { background: var(--glow); color: #2b2000; }
 .ctl-left { justify-self: start; display: flex; align-items: center; gap: 8px; }
 .lang-btn { border: 1.5px solid #8c88d8; background: rgba(255, 255, 255, .08); color: #fff; border-radius: 999px; padding: 0 12px; height: 40px; font: 700 13px var(--display); white-space: nowrap; }
