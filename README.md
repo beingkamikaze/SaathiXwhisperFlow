@@ -2,7 +2,7 @@
 
 **A Hindi voice guide that helps elderly people who can't read order groceries, and shows them exactly where to tap.**
 
-Millions of older people in Indian small towns have a phone and live where quick-commerce apps deliver, but can't use those apps because they are built on English text, small icons and buttons. Today they wait for a son, grandchild or neighbour to order milk or atta for them.
+Millions of older people in Indian small towns have a phone and live where quick-commerce apps deliver, but can't read well, in any language, and those apps are built on text, small icons and buttons. A Hindi version of the app wouldn't help: they still couldn't read it. Today they wait for a son, grandchild or neighbour to order milk or atta for them.
 
 With Saathi, she says *"Ek litre doodh chahiye"*. Saathi confirms what it heard, checks the price across her apps, opens the cheapest one, and then guides her one tap at a time: it speaks in Hindi, makes the right button glow and dims everything else. She can interrupt at any time with *"ruko, kaunsa button?"*. She enters her UPI PIN herself; Saathi never reads it.
 
