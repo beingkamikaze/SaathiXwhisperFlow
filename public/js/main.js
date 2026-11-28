@@ -3,6 +3,7 @@
 import { Voice } from './voice.js';
 import { Shop } from './shop.js';
 import { Guide } from './guide.js';
+import { Demo } from './demo.js';
 
 const $ = (sel) => document.querySelector(sel);
 const STATE_ORDER = ['ASK_ITEM', 'ASK_QTY', 'CONFIRM_ITEM', 'COMPARE', 'SEARCH', 'TAP_ADD', 'TAP_CART', 'TAP_PROCEED', 'TAP_CONFIRM_ADDRESS', 'CONFIRM_ORDER', 'TAP_PAY', 'PIN', 'DONE'];
@@ -65,8 +66,17 @@ const ui = {
     if (heard) li.querySelector('b').textContent = `“${heard}”`;
     li.querySelector('span').textContent = note ?? '';
     const log = $('#log');
+    log.querySelector('.log-empty')?.remove();
     log.prepend(li);
     while (log.children.length > 12) log.lastChild.remove();
+  },
+  demo(on) {
+    $('#demoBanner').hidden = !on;
+    $('#helpBtn').hidden = on;
+    if (on) {
+      ui.mic('off');
+      $('#micLabel').textContent = 'Auto demo';
+    } else if (!voice.want) ui.mic(voice.sttSupported ? 'off' : 'unsupported');
   },
   showText(on) {
     $('#textForm').hidden = !on;
@@ -98,15 +108,49 @@ guide = new Guide({ voice, shop, ui });
 // Taps inside the phone go to the guide first (capture phase), so it can catch wrong taps.
 $('#app').addEventListener('click', (e) => guide.onAppClick(e), true);
 
+let started = false;
+
+function begin() {
+  if (started) return;
+  started = true;
+  voice.initTTS();
+  $('#helpBtn').hidden = false;
+  $('#startBtn').textContent = '✓ Got it, continue';
+}
+
+// "Try it yourself": real voice (or the answer buttons if there is no mic).
 $('#startBtn').addEventListener('click', () => {
   $('#start').hidden = true;
-  voice.initTTS();
+  if (started) return; // reopened as Help: just close it
+  begin();
   if (voice.sttSupported) voice.start();
   else {
     ui.mic('unsupported');
     ui.showText(true);
   }
   guide.start();
+});
+
+// "Watch auto demo": the whole core flow, hands-free.
+const demo = new Demo({ guide, voice, ui });
+function startDemo() {
+  $('#start').hidden = true;
+  begin();
+  if (voice.want) voice.stop(); // don't let the mic hear the demo voices
+  demo.run();
+}
+$('#demoBtn').addEventListener('click', startDemo);
+$('#panelDemoBtn').addEventListener('click', startDemo);
+$('#demoStopBtn').addEventListener('click', () => {
+  demo.stop();
+  if (voice.sttSupported) voice.start();
+  // Hand over where the demo left off: repeat the current instruction (a new order if it had finished).
+  if (guide.state === 'DONE') guide.goto('ASK_ITEM');
+  else if (guide.prompt && !['TRANSITION', 'SEARCH'].includes(guide.state)) guide.say(guide.prompt);
+});
+$('#helpBtn').addEventListener('click', () => {
+  if (demo.running) demo.stop();
+  $('#start').hidden = false;
 });
 
 $('#micBtn').addEventListener('click', () => {

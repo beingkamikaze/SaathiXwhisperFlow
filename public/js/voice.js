@@ -35,7 +35,7 @@ export class Voice {
   }
 
   /** Speaks text. Resolves true if it finished, false if it was cut off by cancel() or a newer line. */
-  speak(text, { rate = 0.85 } = {}) {
+  speak(text, { rate = 0.85, pitch = 1 } = {}) {
     if (!this.ttsSupported) return Promise.resolve(true);
     const id = ++this.speakId;
     this.speaking = true;
@@ -56,6 +56,7 @@ export class Voice {
       u.lang = 'hi-IN';
       if (this.hindiVoice) u.voice = this.hindiVoice;
       u.rate = rate;
+      u.pitch = pitch;
       u.onend = finish;
       u.onerror = finish;
       this.onStatus?.('speaking', true);

@@ -36,6 +36,15 @@ No API keys, no `.env` and no backend are needed. `.env.example` only shows the 
 
 ## Try it
 
+**Live:** https://saathixwhisperflow.vercel.app (open in Chrome, sound on)
+
+The start screen offers two ways in:
+
+- **🎙️ Try it yourself:** allow the microphone, say *"Ek litre doodh chahiye"*, then *"Haan"* twice, tap each glowing button, say *"Haan"* at the total and type any 4 digits as the PIN. No mic, or no Hindi? Tap the answer buttons above the mic instead.
+- **▶ Watch auto demo:** about one minute, hands-free. It speaks Dadi's lines aloud, feeds them to Saathi exactly as speech would arrive, and taps each glowing button, through to the order placed. "Stop and try it myself" hands over at the current step.
+
+The **? Help** button brings the steps back at any time.
+
 | Say (or tap the button) | What happens |
 |---|---|
 | "Ek litre doodh chahiye" | Confirms "ek litre doodh", then compares prices |
