@@ -115,7 +115,8 @@ function begin() {
   started = true;
   voice.initTTS();
   $('#helpBtn').hidden = false;
-  $('#startBtn').textContent = '✓ Got it, continue';
+  $('#startBtn').textContent = '✓ Close and continue';
+  $('#howtoDetails').open = true; // when reopened as Help, show the steps straight away
 }
 
 // "Try it yourself": real voice (or the answer buttons if there is no mic).

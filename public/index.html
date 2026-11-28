@@ -25,7 +25,7 @@
       <section class="pblock">
       <h2>How to try the core flow <span class="tag">1 min</span></h2>
       <ol class="try steps">
-        <li>Press <b>Try it yourself</b> and allow the microphone.</li>
+        <li>Press <b>Try it with your voice</b> and allow the microphone.</li>
         <li>Say <b>“Ek litre doodh chahiye”</b> (I need one litre of milk), then <b>“Haan”</b> (yes) twice.</li>
         <li><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <b>“Kaunsa button?”</b></li>
         <li>Say <b>“Haan”</b> at the total and type any 4 digits as the PIN.</li>
@@ -93,18 +93,36 @@
 
       <div class="start" id="start">
         <div class="start-card">
-          <div class="start-logo">🎙️</div>
-          <h2>साथी <small>Saathi</small></h2>
-          <p class="start-tag">बोलकर सामान मँगवाइए।<br><small>A Hindi voice guide that helps elderly people who can’t read order groceries.</small></p>
-          <ol class="howto">
-            <li><b>Turn your sound on</b> and allow the microphone.</li>
-            <li>Say <b>“Ek litre doodh chahiye”</b> (I need one litre of milk), then <b>“Haan”</b> (yes) twice.</li>
-            <li><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <b>“Kaunsa button?”</b></li>
-            <li>Say <b>“Haan”</b> at the total, then type <b>any 4 digits</b> as the PIN.</li>
-          </ol>
-          <p class="howto-note" id="browserNote">No mic, or don’t speak Hindi? Tap the answer buttons above the mic instead of speaking.</p>
-          <button type="button" id="startBtn" class="start-btn">🎙️ Try it yourself</button>
-          <button type="button" id="demoBtn" class="demo-btn">▶ Watch auto demo <small>about 1 minute, hands-free</small></button>
+          <p class="brand"><span class="brand-mic">🎙️</span> Saathi · साथी</p>
+          <h2 class="hook">Dadi can’t read<br>English apps.<br><span>With Saathi,<br>she just speaks.</span></h2>
+
+          <div class="ba" aria-label="Before and after">
+            <div class="ba-card before">
+              <span class="ba-label">Today</span>
+              <div class="ba-chips" aria-hidden="true"><span>ADD</span><span>CART</span><span>SLOT</span><span>T&amp;C</span></div>
+              <p>Text, icons, tiny buttons. She waits for family.</p>
+            </div>
+            <div class="ba-arrow" aria-hidden="true">→</div>
+            <div class="ba-card after">
+              <span class="ba-label">With Saathi</span>
+              <p class="ba-say">“एक लीटर दूध चाहिए”</p>
+              <p>She says it in Hindi. Saathi lights up each button.</p>
+            </div>
+          </div>
+
+          <button type="button" id="demoBtn" class="start-btn">▶ Watch the 1-minute demo <small>Hands-free · turn your sound on</small></button>
+          <button type="button" id="startBtn" class="demo-btn">🎙️ Try it with your voice</button>
+
+          <details class="howto-wrap" id="howtoDetails">
+            <summary>How to try it yourself</summary>
+            <ol class="howto">
+              <li><b>Allow the microphone</b> when asked.</li>
+              <li>Say <b>“Ek litre doodh chahiye”</b> (I need one litre of milk), then <b>“Haan”</b> (yes) twice.</li>
+              <li><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <b>“Kaunsa button?”</b></li>
+              <li>Say <b>“Haan”</b> at the total, then type <b>any 4 digits</b> as the PIN.</li>
+            </ol>
+            <p class="howto-note">No mic, or don’t speak Hindi? Tap the answer buttons above the mic instead of speaking.</p>
+          </details>
         </div>
       </div>
     </main>
