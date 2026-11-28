@@ -1,6 +1,7 @@
 // Thin wrapper over the browser's Web Speech API (no keys, no server).
-// - Speech output: speechSynthesis with a Hindi voice at a slow rate.
-// - Speech input: SpeechRecognition in hi-IN, continuous, with interim results and 3 alternatives.
+// - Speech output: speechSynthesis with a Hindi (hi-IN) or Indian English (en-IN) voice at a slow rate.
+// - Speech input: SpeechRecognition in hi-IN (Hindi and Hinglish) or en-IN (English), continuous,
+//   with interim results and 3 alternatives.
 
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -18,6 +19,8 @@ export class Voice {
     this.lastSpokeAt = 0;
     this.errors = 0;
     this.hindiVoice = null;
+    this.englishVoice = null;
+    this.listenLang = 'hi-IN';
   }
 
   initTTS() {
@@ -28,14 +31,19 @@ export class Voice {
         voices.find((v) => v.lang === 'hi-IN' && /google/i.test(v.name)) ||
         voices.find((v) => v.lang?.toLowerCase().startsWith('hi')) ||
         null;
-      this.onStatus?.('voice', this.hindiVoice ? this.hindiVoice.name : 'default voice');
+      this.englishVoice =
+        voices.find((v) => v.lang === 'en-IN' && /google/i.test(v.name)) ||
+        voices.find((v) => v.lang?.replace('_', '-') === 'en-IN') ||
+        voices.find((v) => /^en[-_](GB|US)/i.test(v.lang ?? '')) ||
+        null;
+      this.onStatus?.('voice', `${this.hindiVoice?.name ?? 'default'} / ${this.englishVoice?.name ?? 'default'}`);
     };
     pick();
     speechSynthesis.addEventListener?.('voiceschanged', pick);
   }
 
   /** Speaks text. Resolves true if it finished, false if it was cut off by cancel() or a newer line. */
-  speak(text, { rate = 0.85, pitch = 1 } = {}) {
+  speak(text, { rate = 0.85, pitch = 1, lang = 'hi' } = {}) {
     if (!this.ttsSupported) return Promise.resolve(true);
     const id = ++this.speakId;
     this.speaking = true;
@@ -53,8 +61,10 @@ export class Voice {
         resolve(id === this.speakId);
       };
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'hi-IN';
-      if (this.hindiVoice) u.voice = this.hindiVoice;
+      const english = lang === 'en';
+      u.lang = english ? 'en-IN' : 'hi-IN';
+      const voice = english ? this.englishVoice : this.hindiVoice;
+      if (voice) u.voice = voice;
       u.rate = rate;
       u.pitch = pitch;
       u.onend = finish;
@@ -64,6 +74,21 @@ export class Voice {
       // Safety net: some browsers never fire onend.
       setTimeout(finish, 2500 + (text.length * 110) / rate);
     });
+  }
+
+  /** Changes what the microphone listens for ('hi-IN' or 'en-IN'); restarts listening if it is on. */
+  setListenLang(code) {
+    if (code === this.listenLang) return;
+    this.listenLang = code;
+    if (!this.rec) return;
+    this.rec.lang = code;
+    if (this.want) {
+      try {
+        this.rec.abort(); // onend restarts it with the new language
+      } catch {
+        /* not running */
+      }
+    }
   }
 
   cancelSpeech() {
@@ -97,7 +122,7 @@ export class Voice {
 
   create() {
     const rec = new Recognition();
-    rec.lang = 'hi-IN';
+    rec.lang = this.listenLang;
     rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 3;

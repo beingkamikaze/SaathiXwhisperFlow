@@ -26,7 +26,7 @@
       <h2>How to try the core flow <span class="tag">1 min</span></h2>
       <ol class="try steps">
         <li>Press <b>Try it with your voice</b> and allow the microphone.</li>
-        <li>Say <b>“Ek litre doodh chahiye”</b> (I need one litre of milk), then <b>“Haan”</b> (yes) twice.</li>
+        <li>Say <b>“Ek litre doodh chahiye”</b>, or in English <b>“I need one litre of milk”</b>. Then <b>“Haan”</b> / <b>“Yes”</b> twice.</li>
         <li><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <b>“Kaunsa button?”</b></li>
         <li>Say <b>“Haan”</b> at the total and type any 4 digits as the PIN.</li>
       </ol>
@@ -52,8 +52,14 @@
       <ol id="log" class="log"><li class="log-empty">Nothing yet. Start Saathi on the phone.</li></ol>
       </section>
 
+      <section class="pblock">
+      <h2>Saathi speaks</h2>
+      <div class="lang-seg" role="group" aria-label="Saathi's language"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="hg">Hinglish</button><button type="button" data-lang="en">English</button></div>
+      <p class="pmini">Hindi and Hinglish listen in Hindi (mixed speech works). English listens in Indian English.</p>
+      </section>
+
       <div class="panel-controls">
-        <label><input type="checkbox" id="enToggle" checked> English subtitles</label>
+        <label><input type="checkbox" id="enToggle" checked> Translation subtitles</label>
         <button type="button" id="resetBtn">Restart</button>
         <button type="button" id="clearBtn">Clear saved order</button>
       </div>
@@ -65,7 +71,7 @@
       <div class="app" id="app"></div>
 
       <section class="dock" id="dock" aria-label="Saathi voice guide">
-        <p class="paused-banner" id="pausedBanner" hidden>⏸ रुका हुआ · Paused: say “aage”</p>
+        <p class="paused-banner" id="pausedBanner" hidden>⏸ रुका हुआ · Paused: say “aage” / “go on”</p>
         <div class="subs" aria-live="polite">
           <p class="sub-hi" id="subHi">नमस्ते!</p>
           <p class="sub-en" id="subEn"></p>
@@ -73,7 +79,10 @@
         <p class="heard">मैंने सुना · Heard: <span id="heardText">…</span></p>
         <div class="chips" id="chips"></div>
         <div class="controls">
-          <button type="button" class="kbd" id="kbdBtn" aria-label="Type instead">⌨️</button>
+          <div class="ctl-left">
+            <button type="button" class="kbd" id="kbdBtn" aria-label="Type instead">⌨️</button>
+            <button type="button" class="lang-btn" id="langBtn" aria-label="Change Saathi's language">🌐 हिंदी</button>
+          </div>
           <button type="button" class="mic" id="micBtn" aria-label="Microphone">🎙️</button>
           <span class="mic-label" id="micLabel"></span>
         </div>
@@ -106,10 +115,11 @@
             <div class="ba-card after">
               <span class="ba-label">With Saathi</span>
               <p class="ba-say">“एक लीटर दूध चाहिए”</p>
-              <p>She says it in Hindi. Saathi lights up each button.</p>
+              <p>She just says it. Saathi lights up each button.</p>
             </div>
           </div>
 
+          <div class="lang-pick"><span>Saathi speaks</span><div class="lang-seg" role="group" aria-label="Saathi's language"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="hg">Hinglish</button><button type="button" data-lang="en">English</button></div></div>
           <button type="button" id="demoBtn" class="start-btn">▶ Watch the 1-minute demo <small>Hands-free · turn your sound on</small></button>
           <button type="button" id="startBtn" class="demo-btn">🎙️ Try it with your voice</button>
 
@@ -117,7 +127,7 @@
             <summary>How to try it yourself</summary>
             <ol class="howto">
               <li><b>Allow the microphone</b> when asked.</li>
-              <li>Say <b>“Ek litre doodh chahiye”</b> (I need one litre of milk), then <b>“Haan”</b> (yes) twice.</li>
+              <li>Say <b>“Ek litre doodh chahiye”</b>, or in English <b>“I need one litre of milk”</b>. Then <b>“Haan”</b> / <b>“Yes”</b> twice.</li>
               <li><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <b>“Kaunsa button?”</b></li>
               <li>Say <b>“Haan”</b> at the total, then type <b>any 4 digits</b> as the PIN.</li>
             </ol>

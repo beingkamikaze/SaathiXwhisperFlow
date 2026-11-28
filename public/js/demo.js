@@ -2,10 +2,11 @@
 // It speaks Dadi's lines aloud, feeds them to Saathi exactly as speech would arrive,
 // and taps each glowing button, so viewers see and hear the whole order.
 
+// Dadi's lines in each language Saathi can speak (hi = Devanagari, hg = Hinglish in Roman letters, en = English).
 const DADI = {
-  milk: { hi: 'एक लीटर दूध चाहिए', en: 'Dadi: “I need one litre of milk.”' },
-  yes: { hi: 'हाँ', en: 'Dadi: “Yes.”' },
-  which: { hi: 'रुको, कौन सा बटन?', en: 'Dadi: “Wait, which button?”' },
+  milk: { hi: 'एक लीटर दूध चाहिए', hg: 'Ek litre doodh chahiye', en: 'I need one litre of milk' },
+  yes: { hi: 'हाँ', hg: 'Haan', en: 'Yes' },
+  which: { hi: 'रुको, कौन सा बटन?', hg: 'Ruko, kaunsa button?', en: 'Wait, which button?' },
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -40,11 +41,16 @@ export class Demo {
 
   async dadiSays(line) {
     await this.pause(500);
-    this.ui.subtitle({ hi: `👵 ${line.hi}`, en: line.en });
-    this.ui.heard(line.hi);
-    await this.voice.speak(line.hi, { rate: 0.8, pitch: 0.75 });
+    const lang = this.guide.lang;
+    const english = lang === 'en';
+    const shown = line[lang];
+    this.ui.subtitle({ big: `👵 ${shown}`, small: english ? 'Dadi' : `Dadi: “${line.en}.”` });
+    this.ui.heard(shown);
+    // Hindi and Hinglish are spoken from the Devanagari line so the Hindi voice pronounces them naturally.
+    const spoken = english ? line.en : line.hi;
+    await this.voice.speak(spoken, { rate: 0.8, pitch: 0.75, lang: english ? 'en' : 'hi' });
     if (this.stopped) throw new Error('stopped');
-    this.guide.handleInput([{ text: line.hi, confidence: 1 }], 'demo');
+    this.guide.handleInput([{ text: spoken, confidence: 1 }], 'demo');
   }
 
   async tapGlowing() {

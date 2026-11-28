@@ -4,6 +4,7 @@ import { Voice } from './voice.js';
 import { Shop } from './shop.js';
 import { Guide } from './guide.js';
 import { Demo } from './demo.js';
+import { LANGS } from './lines.js';
 
 const $ = (sel) => document.querySelector(sel);
 const STATE_ORDER = ['ASK_ITEM', 'ASK_QTY', 'CONFIRM_ITEM', 'COMPARE', 'SEARCH', 'TAP_ADD', 'TAP_CART', 'TAP_PROCEED', 'TAP_CONFIRM_ADDRESS', 'CONFIRM_ORDER', 'TAP_PAY', 'PIN', 'DONE'];
@@ -12,9 +13,10 @@ const SIDE_STATES = ['GRID', 'PICK_STORE', 'CONFIRM_CANCEL', 'CONFIRM_REORDER'];
 let guide;
 
 const ui = {
-  subtitle(line) {
-    $('#subHi').textContent = line.hi;
-    $('#subEn').textContent = line.en ?? '';
+  // v = { big, small } from lines.view(): the line in Saathi's language, and its translation
+  subtitle(v) {
+    $('#subHi').textContent = v.big;
+    $('#subEn').textContent = v.small ?? '';
   },
   heard(text) {
     $('#heardText').textContent = text ? `“${text}”` : '…';
@@ -190,6 +192,26 @@ $('#enToggle').addEventListener('change', (e) => document.body.classList.toggle(
 $('#stateList').innerHTML = [...STATE_ORDER, ...SIDE_STATES]
   .map((s) => `<li data-state="${s}" class="${SIDE_STATES.includes(s) ? 'side' : ''}">${s}</li>`)
   .join('');
+
+// Language: start screen, side panel and the 🌐 button in the voice panel all stay in sync.
+const LANG_ORDER = ['hi', 'hg', 'en'];
+function syncLang() {
+  document.querySelectorAll('.lang-seg button').forEach((b) => {
+    const on = b.dataset.lang === guide.lang;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  $('#langBtn').textContent = `🌐 ${LANGS[guide.lang].label}`;
+  document.documentElement.lang = guide.lang === 'en' ? 'en' : 'hi';
+}
+function chooseLang(lang) {
+  if (demo.running) demo.stop();
+  guide.setLang(lang);
+  syncLang();
+}
+document.querySelectorAll('.lang-seg button').forEach((b) => b.addEventListener('click', () => chooseLang(b.dataset.lang)));
+$('#langBtn').addEventListener('click', () => chooseLang(LANG_ORDER[(LANG_ORDER.indexOf(guide.lang) + 1) % LANG_ORDER.length]));
+syncLang();
 
 window.saathi = guide; // handy for debugging in the browser console
 

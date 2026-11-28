@@ -92,18 +92,18 @@ const toSet = (words) => new Set(words.flatMap((w) => (tokenize(w).length === 1 
 // Command priority: the first listed wins when a sentence has several ("ruko, kaunsa button?" → WHICH).
 const COMMANDS = [
   ['WHICH', ['kaunsa', 'kaunsi', 'konsa', 'konsi', 'kaun', 'kon', 'which', 'kahan', 'kidhar', 'where', 'कौनसा', 'कौनसी', 'कौन', 'कहाँ', 'कहां', 'किधर']],
-  ['PAUSE', ['ruko', 'ruk', 'rukiye', 'rukie', 'rukna', 'wait', 'hold', 'रुको', 'रुकिए', 'रुकिये', 'रुक']],
+  ['PAUSE', ['ruko', 'ruk', 'rukiye', 'rukie', 'rukna', 'wait', 'hold', 'stop', 'pause', 'रुको', 'रुकिए', 'रुकिये', 'रुक']],
   ['CANCEL', ['cancel', 'cancal', 'cancil', 'kensal', 'kainsal', 'kansal', 'radd', 'कैंसल', 'कैंसिल', 'केंसल', 'रद्द']],
   ['BACK', ['wapas', 'vapas', 'vaapas', 'wapis', 'peeche', 'piche', 'back', 'वापस', 'पीछे']],
   ['REPEAT', ['dobara', 'dubara', 'dobaara', 'repeat', 'again', 'दोबारा', 'दुबारा']],
-  ['REORDER', ['pichli', 'pichhli', 'pichle', 'pichhle', 'pichhali', 'पिछली', 'पिछले']],
-  ['RESUME', ['aage', 'chalo', 'continue', 'resume', 'आगे', 'चलो']],
+  ['REORDER', ['pichli', 'pichhli', 'pichle', 'pichhle', 'pichhali', 'previous', 'usual', 'पिछली', 'पिछले']],
+  ['RESUME', ['aage', 'chalo', 'continue', 'resume', 'go', 'ready', 'next', 'आगे', 'चलो']],
 ].map(([name, words]) => [name, toSet(words)]);
 
-const YES = toSet(['haan', 'han', 'ha', 'haa', 'haanji', 'hanji', 'ji', 'jee', 'yes', 'yeah', 'yep', 'ok', 'okay', 'oke', 'theek', 'thik', 'sahi', 'bilkul', 'हाँ', 'हां', 'जी', 'ठीक', 'सही', 'बिल्कुल', 'ओके']);
-const NO = toSet(['nahi', 'nahin', 'nai', 'nahee', 'na', 'naa', 'no', 'nope', 'mat', 'galat', 'नहीं', 'नही', 'ना', 'गलत', 'ग़लत']);
+const YES = toSet(['haan', 'han', 'ha', 'haa', 'haanji', 'hanji', 'ji', 'jee', 'yes', 'yeah', 'yep', 'ok', 'okay', 'oke', 'sure', 'correct', 'yup', 'yah', 'theek', 'thik', 'sahi', 'bilkul', 'हाँ', 'हां', 'जी', 'ठीक', 'सही', 'बिल्कुल', 'ओके']);
+const NO = toSet(['nahi', 'nahin', 'nai', 'nahee', 'na', 'naa', 'no', 'nope', 'wrong', 'mat', 'galat', 'नहीं', 'नही', 'ना', 'गलत', 'ग़लत']);
 const HALF = toSet(['aadha', 'adha', 'aadhaa', 'aadhe', 'adhe', 'half', 'आधा', 'आधे']);
-const UNITS = toSet(['litre', 'liter', 'leetar', 'litar', 'ltr', 'lit', 'kilo', 'kg', 'kilogram', 'kilu', 'kila', 'packet', 'pack', 'paket', 'packat', 'packets', 'लीटर', 'लिटर', 'किलो', 'केजी', 'पैकेट']);
+const UNITS = toSet(['litre', 'liter', 'leetar', 'litar', 'ltr', 'lit', 'kilo', 'kg', 'kilogram', 'kilu', 'kila', 'packet', 'pack', 'paket', 'packat', 'packets', 'kilos', 'kgs', 'litres', 'liters', 'kilograms', 'लीटर', 'लिटर', 'किलो', 'केजी', 'पैकेट']);
 const NUMBERS = new Map(Object.entries({
   ek: 1, ik: 1, one: 1, 1: 1, 'एक': 1,
   do: 2, two: 2, 2: 2, 'दो': 2,
@@ -111,7 +111,7 @@ const NUMBERS = new Map(Object.entries({
   chaar: 4, char: 4, four: 4, 4: 4, 'चार': 4,
   paanch: 5, panch: 5, five: 5, 5: 5, 'पाँच': 5, 'पांच': 5,
 }).map(([w, n]) => [tokenize(String(w))[0], n]));
-const REQUEST_PREFIXES = ['cahi', 'cai', 'cah', 'mang', 'order', 'ordar', 'kharid', 'krid', 'want', 'need', 'den', 'dij', 'lao', 'lana', 'bhej', 'bej'];
+const REQUEST_PREFIXES = ['cahi', 'cai', 'cah', 'mang', 'order', 'ordar', 'kharid', 'krid', 'want', 'need', 'buy', 'get', 'den', 'dij', 'lao', 'lana', 'bhej', 'bej'].map(canon);
 const FUZZY_STOP = toSet(['chahiye', 'mujhe', 'humko', 'hamko', 'order', 'karo', 'karna', 'wala', 'bhaiya', 'please', 'zara', 'thoda', 'phir', 'button', 'batao', 'bolo', 'saathi', 'accha', 'mangwana', 'mangwao', 'chaiye', 'dijiye', 'litre', 'kilo', 'packet', 'wapas', 'dobara', 'pichli', 'cancel', 'theek']);
 
 const ITEM_WORDS = ITEMS.map((item) => ({ id: item.id, set: toSet(item.words) }));

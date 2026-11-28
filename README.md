@@ -46,6 +46,18 @@ The start screen shows the problem in one line and a before/after, then offers t
 
 The **? Help** button brings the steps back at any time.
 
+### Hindi, Hinglish or English
+
+Pick the language on the start screen, in the side panel, or with the 🌐 button next to the mic (it remembers your choice):
+
+| Mode | Saathi speaks | Big subtitle | Mic listens in |
+|---|---|---|---|
+| **हिंदी** | Hindi | Devanagari | Hindi (`hi-IN`) |
+| **Hinglish** | Hindi, as people actually speak it | Roman letters: "Doodh ke aage hara ADD button dabaiye" | Hindi (`hi-IN`), which handles mixed Hindi–English speech |
+| **English** | Indian English | English | Indian English (`en-IN`) |
+
+Whatever the mode, Saathi understands Hindi, English and Hinglish words in one sentence ("ek litre milk order karo", "I need two kilos of aloo"). The answer buttons and the auto demo follow the chosen language.
+
 | Say (or tap the button) | What happens |
 |---|---|
 | "Ek litre doodh chahiye" | Confirms "ek litre doodh", then compares prices |
@@ -72,7 +84,7 @@ with side states `GRID` (picture fallback), `PICK_STORE`, `CONFIRM_CANCEL` and `
 | Problem | What Saathi does |
 |---|---|
 | **Accents and spellings** | Speech is transliterated from Devanagari to Roman, then reduced to a canonical spelling (aa/a, ee/i, w/v, aspirated consonants, doubled letters), so दूध, doodh, dudh and dudhwa all match. Item names also match fuzzily (edit distance 1–2). All 3 recognition alternatives are checked. |
-| **Mixed languages** | Hindi, English and Hinglish in one sentence: "ek kilo rice order karo" works. |
+| **Mixed languages** | Hindi, English and Hinglish in one sentence: "ek kilo rice order karo" and "I need two kilos of aloo" both work. Saathi can also speak Hindi, Hinglish or English. |
 | **Numbers vs verbs** | A number only counts as a quantity when a unit or item follows it, so "doodh **do**" (give milk) is not read as "two". |
 | **Background noise** | Results below 0.5 confidence or with no known keyword are not acted on: "Theek se sunai nahi diya. Phone paas laakar dheere boliye." |
 | **Saathi hearing itself / TV** | While Saathi speaks, only interruption words (ruko, kaunsa, cancel) are accepted, and anything that mostly repeats Saathi's own last sentence is ignored. |

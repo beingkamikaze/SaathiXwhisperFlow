@@ -20,6 +20,40 @@ const SILENCE_MS = 8000;
 const ECHO_WINDOW_MS = 2000;
 const MIN_CONFIDENCE = 0.5;
 const STORAGE_KEY = 'saathi.lastOrder';
+const LANG_KEY = 'saathi.lang';
+
+// Answer buttons. Hindi and Hinglish share Roman-script phrases (what people type and tap); English has its own.
+const CHIPS = {
+  hg: {
+    items: ['Ek litre doodh chahiye', 'Do kilo aloo chahiye', 'Pichli baar jaisa', 'Dawai chahiye'],
+    milkQty: ['Aadha litre', 'Ek litre'],
+    qty: (unit) => [`Ek ${unit}`, `Do ${unit}`],
+    yesNo: ['Haan', 'Nahi'],
+    tapHelp: ['Kaunsa button?', 'Dobara bolo', 'Wapas', 'Ruko', 'Cancel'],
+    pin: ['Kaunsa button?', 'Cancel'],
+    back: ['Wapas'],
+    resume: ['Aage chalo'],
+  },
+  en: {
+    items: ['I need 1 litre of milk', '2 kg potatoes please', 'Same as last time', 'I need medicine'],
+    milkQty: ['Half a litre', 'One litre'],
+    qty: (unit) => [`One ${unit}`, `Two ${unit}`],
+    yesNo: ['Yes', 'No'],
+    tapHelp: ['Which button?', 'Repeat', 'Go back', 'Wait', 'Cancel'],
+    pin: ['Which button?', 'Cancel'],
+    back: ['Go back'],
+    resume: ['Go on'],
+  },
+};
+
+function savedLang() {
+  try {
+    const l = localStorage.getItem(LANG_KEY);
+    return L.LANGS[l] ? l : 'hi';
+  } catch {
+    return 'hi';
+  }
+}
 
 export class Guide {
   constructor({ voice, shop, ui }) {
@@ -38,6 +72,8 @@ export class Guide {
     this.lastWrongTap = 0;
     this.prevState = null;
     this.gridIds = [];
+    this.lang = savedLang();
+    this.voice.setListenLang(this.lang === 'en' ? 'en-IN' : 'hi-IN');
   }
 
   start() {
@@ -57,9 +93,10 @@ export class Guide {
   // ---------- Speaking and silence ----------
 
   async say(line, opts = {}) {
-    this.ui.subtitle(line);
+    const v = L.view(line, this.lang);
+    this.ui.subtitle(v);
     clearTimeout(this.silenceTimer);
-    const finished = await this.voice.speak(line.speak ?? line.hi, opts);
+    const finished = await this.voice.speak(v.speak, { ...opts, lang: v.voice, rate: opts.rate ?? (v.voice === 'en' ? 0.92 : 0.85) });
     if (finished) this.armSilence();
     return finished;
   }
@@ -183,19 +220,19 @@ export class Guide {
   }
 
   chipsFor(state) {
-    if (this.paused) return ['Aage chalo'];
-    const tapHelp = ['Kaunsa button?', 'Dobara bolo', 'Wapas', 'Ruko', 'Cancel'];
+    const C = CHIPS[this.lang === 'en' ? 'en' : 'hg'];
+    if (this.paused) return C.resume;
     switch (state) {
       case 'ASK_ITEM':
       case 'DONE':
-        return ['Ek litre doodh chahiye', 'Do kilo aloo chahiye', 'Pichli baar jaisa', 'Dawai chahiye'];
+        return C.items;
       case 'ASK_QTY': {
-        if (this.order.itemId === 'milk') return ['Aadha litre', 'Ek litre'];
+        if (this.order.itemId === 'milk') return C.milkQty;
         const unit = getItem(this.order.itemId).unit;
-        return [`Ek ${unit}`, `Do ${unit}`];
+        return C.qty(unit === 'kilo' && this.lang === 'en' ? 'kg' : unit);
       }
       case 'GRID':
-        return ['Wapas'];
+        return C.back;
       case 'PICK_STORE':
         return ['QuickBasket', 'DailyCart', 'FreshNow'];
       case 'CONFIRM_ITEM':
@@ -203,12 +240,29 @@ export class Guide {
       case 'CONFIRM_ORDER':
       case 'CONFIRM_CANCEL':
       case 'CONFIRM_REORDER':
-        return ['Haan', 'Nahi'];
+        return C.yesNo;
       case 'PIN':
-        return ['Kaunsa button?', 'Cancel'];
+        return C.pin;
       default:
-        return TAP_STATES.has(state) ? tapHelp : [];
+        return TAP_STATES.has(state) ? C.tapHelp : [];
     }
+  }
+
+  /** Switches Saathi's language: what it says, the answer buttons and what the mic listens for. */
+  setLang(lang) {
+    if (!L.LANGS[lang] || lang === this.lang) return;
+    this.lang = lang;
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      /* not remembered */
+    }
+    this.voice.setListenLang(lang === 'en' ? 'en-IN' : 'hi-IN');
+    this.ui.chips(this.chipsFor(this.state));
+    if (this.state === 'IDLE') return;
+    this.voice.cancelSpeech();
+    const prompt = this.prompt;
+    this.say(L.languageSet()).then((done) => { if (done && prompt) this.say(prompt); });
   }
 
   // ---------- Input from voice, chips or the text box ----------
