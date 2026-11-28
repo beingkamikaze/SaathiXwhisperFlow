@@ -1,0 +1,133 @@
+:root {
+  /* ===== Saathi design system: "Fresh Peach, Navy & Saffron" =====
+     Built on the user's Fresh peach palette: #FFD3AC peach, #FFB5AB blush, #E39A7B terracotta, #DBB06B gold.
+     Light peach shades = surfaces. Deeper shades of the same family = text, Saathi's UI and buttons,
+     so everything stays readable for older eyes (text >= 4.5:1). Saffron = the one "tap here" colour. */
+
+  /* Surfaces */
+  --bg: #fff6ee;            /* page: lightest peach cream */
+  --bg-2: #ffe6d1;          /* bands, wells (between bg and #FFD3AC) */
+  --peach: #ffd3ac;         /* palette: peach */
+  --blush: #ffb5ab;         /* palette: blush */
+  --terracotta: #e39a7b;    /* palette: terracotta (decorative only, not for text) */
+  --gold: #dbb06b;          /* palette: gold (decorative accents, dividers, rings) */
+  --card: #fffbf7;          /* cards */
+  --line: #efdccb;          /* hairlines */
+
+  /* Text */
+  --ink: #1b2236;           /* body text: navy-black, 15:1 on --bg */
+  --muted: #5a6175;         /* secondary text: 6:1 on --bg */
+
+  /* Saathi (brand): deep navy blue, the complement of peach (contrast + trust) */
+  --saathi: #1f3a68;        /* Saathi's buttons, headings, accents: 11:1 with white */
+  --saathi-deep: #14284a;   /* darkest: voice dock background */
+  --saathi-2: #2d5394;      /* lighter: hovers, secondary fills */
+  --saathi-soft: #e4ebf7;   /* tint: chips/badges on light */
+  --on-saathi: #ffffff;     /* text on navy */
+  --on-saathi-muted: #ffd3ac; /* palette peach as secondary text on navy, 10:1 */
+
+  /* Saffron: the one "tap this / act now" colour (glow, primary CTA, mic) */
+  --glow: #ff9b1f;
+  --glow-soft: #ffd8a3;
+  --saffron-deep: #b5470b; /* saffron dark enough for text on cream (5.2:1) */
+  --on-glow: #3a1a00;
+
+  /* Status */
+  --green: #138a3e;         /* success / store ADD */
+  --green-dark: #0c6a2e;
+  --kumkum: #c8342b;        /* errors, strike-through, "wrong button" */
+
+  /* Shape and depth */
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-1: 0 2px 8px rgba(20, 40, 74, .08);
+  --shadow-2: 0 12px 32px rgba(20, 40, 74, .16);
+
+  /* Type scale: the ONLY font sizes on the phone. Min 13px (older eyes); one step per role.
+     xs 13 = captions/badges · sm 15 = secondary/labels · md 17 = body/buttons
+     lg 21 = titles/Saathi's words · xl 25 = prices/sheet titles · 2xl 32 = hero numbers · display 44 = clock */
+  --fs-xs: 13px; --fs-sm: 15px; --fs-md: 17px; --fs-lg: 21px; --fs-xl: 25px; --fs-2xl: 32px; --fs-display: 44px;
+
+  /* Type: Baloo 2 for display (headings, Saathi's words, prices, buttons), Mukta for body */
+  --display: "Baloo 2", "Mukta", system-ui, sans-serif;
+  font-family: "Mukta", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+
+/* Display face for headings, prices, buttons and Saathi's words */
+.panel h1, .sub-hi, .sheet-title, .store-name, .store-price, .store-top b, .pprice, .add, .stepper,
+.cartbar, .cta, .bill-total, .done h2, .pin-head, .start h2, .start-btn, .demo-btn, .launcher-date,
+.grid-card b, .section-title, .chip { font-family: var(--display); }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); }
+button { font: inherit; cursor: pointer; }
+small { display: block; font-size: 0.78em; color: var(--muted); font-weight: 400; }
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+}
+
+/* ---------- Phone ---------- */
+.phone {
+  position: sticky;
+  top: 24px;
+  flex: none;
+  width: 400px;
+  height: min(860px, calc(100vh - 48px));
+  min-height: 640px;
+  background: #fff;
+  border-radius: 44px;
+  border: 11px solid #15130f;
+  /* titanium rim + soft warm drop shadow */
+  box-shadow: 0 0 0 1.5px #4a443b, 0 2px 0 1.5px #2b2722, 0 40px 80px -20px rgba(40, 28, 10, .35), 0 18px 36px -18px rgba(20, 40, 74, .3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.statusbar { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 8px 24px 6px; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink); }
+/* camera punch-hole */
+.statusbar::after { content: ""; position: absolute; left: 50%; top: 8px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #15130f; box-shadow: inset 0 0 0 3px #2b2722; }
+
+.app {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+/* Highlight: the target glows; a huge spread shadow dims everything else in the app. */
+.s-target {
+  position: relative;
+  z-index: 20;
+  animation: glow 1.3s ease-in-out infinite;
+  box-shadow: 0 0 0 4px var(--glow), 0 0 22px 8px rgba(255, 155, 31, .85), 0 0 0 200vmax rgba(14, 22, 40, .55);
+}
+.s-target.strong { animation-duration: .5s; }
+@keyframes glow {
+  50% { box-shadow: 0 0 0 8px var(--glow), 0 0 36px 14px rgba(255, 155, 31, 1), 0 0 0 200vmax rgba(14, 22, 40, .55); }
+}
+
+@media (max-width: 860px) {
+  .phone { width: 100%; height: 100dvh; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .statusbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-target { animation: none; }
+}
+
+/* Real phones never draw scrollbars: keep scrolling inside the phone, hide the bars (Windows Chrome shows grey ones). */
+.phone, .phone * { scrollbar-width: none; -ms-overflow-style: none; }
+.phone ::-webkit-scrollbar, .phone::-webkit-scrollbar { display: none; width: 0; height: 0; }

@@ -9,61 +9,109 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/saathi.css">
 </head>
 <body>
   <div class="stage">
     <aside class="panel" aria-label="About this demo">
-      <header class="panel-head">
-        <span class="panel-logo">🎙️</span>
-        <div>
-          <h1>Saathi <small>साथी</small></h1>
-          <p class="lede">A Hindi voice guide for elderly people who can’t read. She speaks; Saathi finds the cheapest store and shows her exactly where to tap.</p>
+      <header class="p-brand">
+        <span class="p-mono" aria-hidden="true">सा</span>
+        <div class="p-brand-text">
+          <h1>Saathi <span class="p-brand-hi">साथी</span></h1>
+          <p class="p-tagline">A Hindi voice guide that helps elders who can’t read order groceries.</p>
         </div>
+        <span class="p-badge"><i aria-hidden="true"></i>Live prototype</span>
       </header>
 
-      <section class="pblock">
-      <h2>How to try the core flow <span class="tag">1 min</span></h2>
-      <ol class="try steps">
-        <li>Press <b>Try it with your voice</b> and allow the microphone.</li>
-        <li>Say <b>“Ek litre doodh chahiye”</b>, or in English <b>“I need one litre of milk”</b>. Then <b>“Haan”</b> / <b>“Yes”</b> twice.</li>
-        <li><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <b>“Kaunsa button?”</b></li>
-        <li>Say <b>“Haan”</b> at the total and type any 4 digits as the PIN.</li>
-      </ol>
-      <p class="try-note">No mic, or don’t speak Hindi? Tap the answer buttons above the mic, or watch the auto demo.</p>
-      <button type="button" class="panel-demo" id="panelDemoBtn">▶ Watch auto demo</button>
+      <section class="p-hero" aria-labelledby="pHeroTitle">
+        <h2 class="p-hero-title" id="pHeroTitle">
+          <span class="p-hero-line">Dadi can’t read.</span>
+          <span class="p-hero-line">Apps are all text.</span>
+          <span class="p-hero-line p-hero-accent">With Saathi, she just&nbsp;speaks.</span>
+        </h2>
+        <p class="p-hero-sub">She says what she needs in Hindi. Saathi finds the cheapest store and lights up exactly which button to tap, one step at a time.</p>
+
+        <div class="p-ba" aria-label="Before and after">
+          <figure class="p-ba-card p-today">
+            <figcaption class="p-ba-label">Today</figcaption>
+            <div class="p-mock" aria-hidden="true">
+              <div class="p-mock-bar"><i></i><i></i><i></i></div>
+              <div class="p-mock-row"><b></b><span><i></i><i></i></span></div>
+              <div class="p-mock-tags"><span>ADD TO CART</span><span>SELECT SLOT</span><span>T&amp;C APPLY</span><span>CHECKOUT</span></div>
+            </div>
+            <p>Text, icons, tiny buttons. She waits for family.</p>
+          </figure>
+          <div class="p-ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <figure class="p-ba-card p-with">
+            <figcaption class="p-ba-label">With Saathi</figcaption>
+            <div class="p-say" aria-hidden="true">
+              <span class="p-say-mic"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <span class="p-say-bubble">“एक लीटर दूध चाहिए”</span>
+            </div>
+            <div class="p-with-btn" aria-hidden="true"><span>टोंड दूध · Toned milk 1 L</span><b>ADD</b></div>
+            <p>She just says it. Saathi lights up each button.</p>
+          </figure>
+        </div>
       </section>
 
-      <section class="pblock">
-      <h2>Also try saying</h2>
-      <ul class="try">
-        <li>“Nahi” / “Wapas” (back) / “Cancel”</li>
-        <li>“Ruko” (pause), then “Aage” (go on)</li>
-        <li>“Dawai chahiye” <small>(not in list)</small></li>
-        <li>“Pichli baar jaisa” <small>(repeat last order)</small></li>
-      </ul>
-      </section>
+      <div class="p-cols">
+        <div class="p-col">
+          <section class="p-card p-try" aria-labelledby="pTryTitle">
+            <h2 class="p-h" id="pTryTitle">Try it in 1 minute <span class="p-pill">no sign-up</span></h2>
+            <ol class="p-steps">
+              <li class="p-step-first"><span class="p-step-mic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Press the big <b>mic</b> on the phone and allow the microphone.</span></li>
+              <li><span>Say <q>Ek litre doodh chahiye</q> or <q>I need one litre of milk</q>. Then <q>Haan</q> / <q>Yes</q> twice.</span></li>
+              <li><span><b>Tap the glowing button</b> each time Saathi asks. Unsure? Say <q>Kaunsa button?</q></span></li>
+              <li><span>Say <q>Haan</q> at the total, then type any 4 digits as the PIN.</span></li>
+            </ol>
+            <div class="p-nomic">
+              <p><b>No mic?</b> Watch the auto demo, or tap the answer buttons above the mic.</p>
+              <button type="button" class="p-demo-btn" id="panelDemoBtn"><span class="p-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>Watch the auto demo</button>
+            </div>
+          </section>
 
-      <section class="pblock">
-      <h2>Under the hood <span class="tag live">live</span></h2>
-      <p class="pmini">Current step</p>
-      <ol id="stateList" class="states"></ol>
-      <p class="pmini">What Saathi heard, its confidence and how it understood it</p>
-      <ol id="log" class="log"><li class="log-empty">Nothing yet. Start Saathi on the phone.</li></ol>
-      </section>
+          <section class="p-card p-also" aria-labelledby="pAlsoTitle">
+            <h2 class="p-h" id="pAlsoTitle">Also try saying</h2>
+            <ul class="p-phrases">
+              <li><b>Kaunsa button?</b><small>which button</small></li>
+              <li><b>Nahi</b><small>no</small></li>
+              <li><b>Wapas</b><small>go back</small></li>
+              <li><b>Ruko</b><small>pause</small></li>
+              <li><b>Aage</b><small>go on</small></li>
+              <li><b>Cancel</b><small>stop order</small></li>
+              <li><b>Dawai chahiye</b><small>not in list</small></li>
+              <li><b>Pichli baar jaisa</b><small>repeat last order</small></li>
+            </ul>
+          </section>
+        </div>
 
-      <section class="pblock">
-      <h2>Saathi speaks</h2>
-      <div class="lang-seg" role="group" aria-label="Saathi's language"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="hg">Hinglish</button><button type="button" data-lang="en">English</button></div>
-      <p class="pmini">Hindi and Hinglish listen in Hindi (mixed speech works). English listens in Indian English.</p>
-      </section>
+        <div class="p-col">
+          <section class="p-console" aria-labelledby="pLiveTitle">
+            <h2 class="p-console-h" id="pLiveTitle">Under the hood <span class="p-live"><i aria-hidden="true"></i>live</span></h2>
+            <p class="p-console-label">Step machine</p>
+            <ol id="stateList" class="states"></ol>
+            <p class="p-console-label">Heard · confidence · understood as</p>
+            <ol id="log" class="log"><li class="log-empty">Waiting… start Saathi on the phone.</li></ol>
+          </section>
 
-      <div class="panel-controls">
-        <label><input type="checkbox" id="enToggle" checked> Translation subtitles</label>
-        <button type="button" id="resetBtn">Restart</button>
-        <button type="button" id="clearBtn">Clear saved order</button>
+          <section class="p-card p-settings" aria-label="Demo settings">
+            <div class="p-set-row">
+              <span class="p-set-label">Saathi speaks</span>
+              <div class="lang-seg" role="group" aria-label="Saathi's language"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="hg">Hinglish</button><button type="button" data-lang="en">English</button></div>
+            </div>
+            <p class="p-set-note">Hindi and Hinglish listen in Hindi (mixed speech works). English listens in Indian English.</p>
+            <label class="p-set-row p-switch"><span class="p-set-label">Translation subtitles</span><input type="checkbox" role="switch" id="enToggle" checked></label>
+            <div class="p-set-actions">
+              <button type="button" id="resetBtn">↺ Restart</button>
+              <button type="button" id="clearBtn">Clear saved order</button>
+            </div>
+            <p class="voice-name">Voice: <span id="voiceName">loading…</span></p>
+          </section>
+        </div>
       </div>
-      <p class="voice-name">Voice: <span id="voiceName">loading…</span></p>
     </aside>
 
     <main class="phone" aria-label="Phone">
@@ -71,57 +119,73 @@
       <div class="app" id="app"></div>
 
       <section class="dock" id="dock" aria-label="Saathi voice guide">
-        <p class="paused-banner" id="pausedBanner" hidden>⏸ रुका हुआ · Paused: say “aage” / “go on”</p>
-        <div class="subs" aria-live="polite">
-          <p class="sub-hi" id="subHi">नमस्ते!</p>
-          <p class="sub-en" id="subEn"></p>
+        <p class="paused-banner" id="pausedBanner" hidden><svg class="pb-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>रुका हुआ · Paused: say “aage” / “go on”</p>
+        <div class="say">
+          <span class="dock-face" aria-hidden="true"><span class="face-sa">सा</span><span class="eq"><i></i><i></i><i></i></span></span>
+          <div class="subs" aria-live="polite">
+            <p class="sub-hi" id="subHi">नमस्ते!</p>
+            <p class="sub-en" id="subEn"></p>
+          </div>
         </div>
-        <p class="heard">मैंने सुना · Heard: <span id="heardText">…</span></p>
+        <p class="heard is-empty"><span class="heard-k">मैंने सुना · Heard</span><span class="heard-v" id="heardText">…</span></p>
         <div class="chips" id="chips"></div>
         <div class="controls">
-          <div class="ctl-left">
-            <button type="button" class="kbd" id="kbdBtn" aria-label="Type instead">⌨️</button>
-            <button type="button" class="lang-btn" id="langBtn" aria-label="Change Saathi's language">🌐 हिंदी</button>
-          </div>
-          <button type="button" class="mic" id="micBtn" aria-label="Microphone">🎙️</button>
+          <button type="button" class="kbd" id="kbdBtn" aria-label="Type instead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="10.2" r="1.1"/><circle cx="10.3" cy="10.2" r="1.1"/><circle cx="13.7" cy="10.2" r="1.1"/><circle cx="17" cy="10.2" r="1.1"/><path d="M8 14.2h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <button type="button" class="mic" id="micBtn" aria-label="Microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.6" y="2.5" width="6.8" height="12.5" rx="3.4"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.9v3.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="lang-btn" id="langBtn" aria-label="Change Saathi's language">🌐 हिंदी</button>
           <span class="mic-label" id="micLabel"></span>
         </div>
-        <p class="nudge" id="nudge" hidden>👆 माइक दबाइए और बोलिए · Tap the mic and speak</p>
+        <p class="nudge" id="nudge" hidden><span class="nudge-hand" aria-hidden="true">👆</span>माइक दबाइए और बोलिए · Tap the mic and speak</p>
         <form class="textform" id="textForm" hidden>
-          <input id="textInput" autocomplete="off" placeholder="Type, e.g. ek litre doodh chahiye">
-          <button type="submit">भेजें</button>
+          <input id="textInput" autocomplete="off" placeholder="Type, e.g. ek litre doodh chahiye" aria-label="Type your answer">
+          <button type="submit">भेजें <span aria-hidden="true">→</span></button>
         </form>
-        <div class="tick" id="tick" aria-hidden="true">✓</div>
+        <div class="tick" id="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </section>
 
-      <button type="button" class="help-btn" id="helpBtn" hidden>? Help</button>
+      <button type="button" class="help-btn" id="helpBtn" hidden><span class="help-q" aria-hidden="true">?</span>Help</button>
       <div class="demo-banner" id="demoBanner" hidden>
-        <span>▶ Auto demo playing</span>
+        <span class="demo-live"><i aria-hidden="true"></i>Auto demo playing</span>
         <button type="button" id="demoStopBtn">Stop and try it myself</button>
       </div>
 
       <div class="start" id="start">
         <div class="start-card">
-          <p class="brand"><span class="brand-mic">🎙️</span> Saathi · साथी</p>
-          <h2 class="hook">Dadi can’t read.<br>Apps are all text.<br><span>With Saathi,<br>she just speaks.</span></h2>
+          <p class="brand"><span class="brand-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="12.5" rx="3.4"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.9v3.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>Saathi <span class="brand-hi">साथी</span></p>
 
-          <div class="ba" aria-label="Before and after">
-            <div class="ba-card before">
-              <span class="ba-label">Today</span>
-              <div class="ba-chips" aria-hidden="true"><span>ADD</span><span>CART</span><span>SLOT</span><span>T&amp;C</span></div>
-              <p>Text, icons, tiny buttons. She waits for family.</p>
-            </div>
-            <div class="ba-arrow" aria-hidden="true">→</div>
-            <div class="ba-card after">
-              <span class="ba-label">With Saathi</span>
-              <p class="ba-say">“एक लीटर दूध चाहिए”</p>
-              <p>She just says it. Saathi lights up each button.</p>
+          <!-- On a laptop the pitch lives in the side panel; on a phone-sized screen it stays here. -->
+          <div class="start-pitch">
+            <h2 class="hook">Dadi can’t read. Apps are all text. <span>With Saathi, she just speaks.</span></h2>
+            <div class="ba" aria-label="Before and after">
+              <div class="ba-card before">
+                <span class="ba-label">Today</span>
+                <div class="ba-chips" aria-hidden="true"><span>ADD</span><span>CART</span><span>SLOT</span><span>T&amp;C</span></div>
+                <p>Text, icons, tiny buttons. She waits for family.</p>
+              </div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-card after">
+                <span class="ba-label">With Saathi</span>
+                <p class="ba-say">“एक लीटर दूध चाहिए”</p>
+                <p>She just says it. Saathi lights up each button.</p>
+              </div>
             </div>
           </div>
 
+          <div class="greet">
+            <span class="greet-face" aria-hidden="true">सा</span>
+            <p class="greet-bubble">नमस्ते! मैं साथी हूँ।<br>बोलिए, क्या मँगवाना है?<small>Namaste! I’m Saathi. Just tell me what you need.</small></p>
+          </div>
+
+          <div class="hero">
+            <button type="button" id="startBtn" class="hero-btn">
+              <span class="hero-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="12.5" rx="3.4"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.9v3.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="hero-label"><span class="hero-main">Try it with your voice</span><small>बोलिए · just speak</small></span>
+            </button>
+            <button type="button" id="closeHelpBtn" class="close-help"><span aria-hidden="true">✓</span> Close and continue</button>
+          </div>
+
+          <button type="button" id="demoBtn" class="start-btn"><span class="demo-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="demo-txt">Watch the 1-minute demo<small>Hands-free · turn your sound on</small></span></button>
           <div class="lang-pick"><span>Saathi speaks</span><div class="lang-seg" role="group" aria-label="Saathi's language"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="hg">Hinglish</button><button type="button" data-lang="en">English</button></div></div>
-          <button type="button" id="demoBtn" class="start-btn">▶ Watch the 1-minute demo <small>Hands-free · turn your sound on</small></button>
-          <button type="button" id="startBtn" class="demo-btn">🎙️ Try it with your voice</button>
 
           <details class="howto-wrap" id="howtoDetails">
             <summary>How to try it yourself</summary>

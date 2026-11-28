@@ -1,0 +1,631 @@
+/* Saathi layer: voice dock, start/help overlay, help button, demo banner.
+   Peacock teal = Saathi herself. Marigold = the one thing to press (mic, primary CTA). */
+
+/* ============ Voice dock ============ */
+.dock {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  color: var(--on-saathi);
+  padding: 12px 16px 22px;
+  background:
+    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--blush) 12%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--saathi) 55%, var(--saathi-deep)) 0%, var(--saathi-deep) 100%);
+  box-shadow: 0 -10px 28px -12px color-mix(in srgb, var(--saathi-deep) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--peach) 30%, transparent);
+}
+
+/* Paused: a calm marigold-tinted strip, not a shout */
+.paused-banner {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 0 0 10px; padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glow) 16%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--glow) 55%, transparent);
+  color: var(--glow-soft);
+  font: 700 var(--fs-sm)/1.2 var(--display);
+  text-align: center;
+}
+.pb-icon { flex: none; width: 15px; height: 15px; fill: var(--glow); }
+
+/* Saathi's face + what she is saying */
+.say { display: flex; align-items: flex-start; gap: 12px; }
+.dock-face {
+  position: relative; flex: none;
+  width: 44px; height: 44px; margin-top: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--glow-soft), var(--glow) 62%);
+  color: var(--saathi-deep);
+  display: grid; place-items: center;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 22%, transparent), 0 4px 10px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+.face-sa { font: 800 var(--fs-lg)/1 var(--display); padding-top: 3px; }
+/* Speaking: two soft rings breathe out of her face… */
+.dock-face::before, .dock-face::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--glow); opacity: 0; pointer-events: none;
+}
+.dock.is-speaking .dock-face::before { animation: face-ring 1.6s ease-out infinite; }
+.dock.is-speaking .dock-face::after { animation: face-ring 1.6s ease-out .8s infinite; }
+@keyframes face-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+/* …and a little equaliser badge bounces */
+.eq {
+  position: absolute; right: -6px; bottom: -4px;
+  display: flex; align-items: flex-end; justify-content: center; gap: 2px;
+  width: 22px; height: 18px; padding: 0 0 4px;
+  border-radius: 9px;
+  background: var(--saathi-deep);
+  box-shadow: 0 0 0 2px var(--saathi);
+  opacity: 0; transform: scale(.5); transition: opacity .2s, transform .2s;
+}
+.eq i { width: 3px; height: 4px; border-radius: 2px; background: var(--glow); }
+.dock.is-speaking .eq { opacity: 1; transform: scale(1); }
+.dock.is-speaking .eq i { animation: eq .9s ease-in-out infinite; }
+.dock.is-speaking .eq i:nth-child(2) { animation-delay: -.3s; }
+.dock.is-speaking .eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+
+.subs { flex: 1; min-width: 0; min-height: 50px; }
+.sub-hi { margin: 0; font: 700 var(--fs-lg)/1.28 var(--display); color: var(--on-saathi); letter-spacing: -.005em; text-wrap: pretty; }
+.sub-en { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.35; color: var(--on-saathi-muted); }
+.sub-en:empty { display: none; }
+body.no-en .sub-en { display: none; }
+
+/* What Saathi heard: a quiet pill */
+.heard {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  margin: 8px 0 0; padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--on-saathi) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-saathi) 8%, transparent);
+  font-size: var(--fs-sm); line-height: 1.3; white-space: nowrap;
+}
+.heard-k {
+  flex: none; padding: 2px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 29%, transparent); color: var(--on-saathi-muted);
+  font-size: var(--fs-xs); font-weight: 600;
+}
+/* nothing heard yet: no empty pill */
+.heard.is-empty { display: none; }
+.heard-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--on-saathi); font-weight: 600; }
+
+/* Answer chips: rounded teal-outline pills; the right edge fades so more can scroll in */
+.chips {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -16px; padding: 8px 40px 2px 16px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 40px), transparent);
+}
+.chips::-webkit-scrollbar { display: none; }
+.chips:empty { padding-top: 4px; }
+.chip {
+  flex: none; min-height: 44px; padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--on-saathi-muted) 70%, transparent);
+  background: color-mix(in srgb, var(--on-saathi) 6%, transparent);
+  color: var(--on-saathi);
+  font: 600 var(--fs-md)/1 var(--display);
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.chip:hover { background: var(--saathi-2); border-color: var(--on-saathi-muted); }
+.chip:active { transform: scale(.96); }
+
+/* Controls: keyboard · mic (hero) · language, with the mic's status underneath */
+.controls {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  column-gap: 12px; margin-top: 12px;
+}
+.kbd, .lang-btn {
+  height: 48px; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--on-saathi) 8%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-saathi) 16%, transparent);
+  color: var(--on-saathi);
+  transition: background .15s;
+}
+.kbd:hover, .lang-btn:hover { background: color-mix(in srgb, var(--on-saathi) 16%, transparent); }
+.kbd { justify-self: start; width: 48px; display: grid; place-items: center; }
+.kbd svg { width: 24px; height: 24px; fill: currentColor; }
+.lang-btn { justify-self: end; padding: 0 16px; font: 700 var(--fs-sm)/1 var(--display); white-space: nowrap; }
+
+.mic {
+  position: relative; grid-column: 2;
+  width: 64px; height: 64px; border-radius: 50%; border: 0; padding: 0;
+  display: grid; place-items: center;
+  background: var(--card); color: var(--saathi);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--on-saathi) 12%, transparent), 0 8px 20px color-mix(in srgb, var(--ink) 46%, transparent);
+  transition: background .2s, color .2s, transform .12s;
+}
+.mic svg { width: 30px; height: 30px; fill: currentColor; position: relative; z-index: 1; }
+.mic:active { transform: scale(.95); }
+.mic::before, .mic::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2.5px solid var(--glow); opacity: 0; pointer-events: none;
+}
+/* Listening: marigold, with rings rippling outward */
+.mic[data-status="listening"] {
+  background: radial-gradient(circle at 35% 30%, var(--glow-soft), var(--glow) 60%);
+  color: var(--on-glow);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--glow) 30%, transparent), 0 8px 24px color-mix(in srgb, var(--glow) 45%, transparent);
+}
+.mic[data-status="listening"]::before { animation: mic-ring 1.8s ease-out infinite; }
+.mic[data-status="listening"]::after { animation: mic-ring 1.8s ease-out .9s infinite; }
+@keyframes mic-ring { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(1.65); opacity: 0; } }
+/* No mic: greyed teal, with a slash */
+.mic[data-status="blocked"], .mic[data-status="unsupported"] {
+  background: color-mix(in srgb, var(--on-saathi) 14%, transparent); color: var(--on-saathi-muted);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-saathi) 20%, transparent);
+}
+.mic[data-status="blocked"] svg, .mic[data-status="unsupported"] svg { opacity: .7; }
+.mic[data-status="blocked"]::after, .mic[data-status="unsupported"]::after {
+  inset: auto; left: 50%; top: 50%; width: 46px; height: 3px; margin: -1.5px 0 0 -23px;
+  border: 0; border-radius: 2px; background: var(--on-saathi-muted);
+  opacity: 1; transform: rotate(-45deg); animation: none;
+}
+/* Nudge: "press me" — the off mic pulses marigold */
+.mic.nudge:not([data-status="listening"]) {
+  background: radial-gradient(circle at 35% 30%, var(--glow-soft), var(--glow) 60%); color: var(--on-glow);
+  animation: mic-nudge 1s ease-in-out infinite;
+}
+.mic.nudge::before { animation: mic-ring 1s ease-out infinite; }
+@keyframes mic-nudge {
+  50% { transform: scale(1.06); box-shadow: 0 0 0 7px var(--glow), 0 8px 26px color-mix(in srgb, var(--glow) 60%, transparent); }
+}
+
+.mic-label {
+  grid-column: 1 / -1; justify-self: center;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 6px; min-height: 18px;
+  font: 600 var(--fs-xs)/1.2 var(--display); color: var(--on-saathi-muted);
+  text-align: center; white-space: nowrap;
+}
+.mic-label:empty { display: none; }
+/* while the nudge pill is up it says the same thing, louder */
+.dock:has(p.nudge:not([hidden])) .mic-label { display: none; }
+.mic-label::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--on-saathi-muted); opacity: .6; }
+.mic[data-status="listening"] ~ .mic-label { color: var(--glow-soft); }
+.mic[data-status="listening"] ~ .mic-label::before { background: var(--glow); opacity: 1; animation: blink 1.2s ease-in-out infinite; }
+.mic[data-status="blocked"] ~ .mic-label::before, .mic[data-status="unsupported"] ~ .mic-label::before { background: var(--kumkum); opacity: 1; }
+@keyframes blink { 50% { opacity: .25; } }
+
+p.nudge {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 8px auto 0; width: fit-content; max-width: 100%;
+  padding: 0; border-radius: 0;
+  background: none; color: var(--glow-soft);
+  font: 700 var(--fs-sm)/1.2 var(--display);
+}
+.nudge-hand { display: inline-block; font-size: var(--fs-md); animation: hand 1s ease-in-out infinite; }
+@keyframes hand { 50% { transform: translateY(-4px); } }
+
+.textform {
+  display: flex; gap: 8px; margin-top: 10px; padding: 5px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+.textform input {
+  flex: 1; min-width: 0; min-height: 46px;
+  border: 0; border-radius: 999px; padding: 0 14px;
+  background: transparent; color: var(--ink);
+  font: 500 var(--fs-md) "Mukta", sans-serif; outline: none;
+}
+.textform input::placeholder { color: var(--muted); }
+.textform:focus-within { box-shadow: 0 0 0 3px var(--saathi-2), 0 6px 18px color-mix(in srgb, var(--ink) 32%, transparent); }
+.textform button {
+  flex: none; min-height: 46px; padding: 0 18px;
+  border: 0; border-radius: 999px;
+  background: var(--glow); color: var(--on-glow);
+  font: 800 var(--fs-md)/1 var(--display);
+}
+
+.tick {
+  position: absolute; right: 16px; top: -64px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--green); color: var(--card);
+  display: grid; place-items: center;
+  box-shadow: 0 0 0 4px var(--card), 0 10px 24px color-mix(in srgb, var(--green) 45%, transparent);
+  opacity: 0; transform: scale(.4); pointer-events: none;
+}
+.tick svg { width: 30px; height: 30px; }
+.tick.show { animation: pop 1.2s ease-out; }
+@keyframes pop {
+  15% { opacity: 1; transform: scale(1.1); }
+  30% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.dock button:focus-visible, .start button:focus-visible, .start summary:focus-visible,
+.help-btn:focus-visible, .demo-banner button:focus-visible {
+  outline: 3px solid var(--glow-soft); outline-offset: 3px;
+}
+
+/* ============ Help button + demo banner ============ */
+.help-btn {
+  position: absolute; top: 46px; right: 12px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 40px; padding: 4px 14px 4px 5px;
+  border: 0; border-radius: 999px;
+  background: var(--saathi); color: var(--on-saathi);
+  font: 700 var(--fs-sm)/1 var(--display);
+  box-shadow: 0 0 0 2px var(--card), 0 6px 16px color-mix(in srgb, var(--saathi-deep) 35%, transparent);
+}
+.help-btn:hover { background: var(--saathi-2); }
+.help-q {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--on-saathi); color: var(--saathi);
+  font: 800 var(--fs-md)/1 var(--display); padding-top: 2px;
+}
+
+.demo-banner {
+  position: absolute; top: 44px; left: 10px; right: 10px; z-index: 45;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: var(--glow); color: var(--on-glow);
+  font: 700 var(--fs-sm)/1.2 var(--display);
+  box-shadow: 0 0 0 2px var(--card), 0 10px 24px color-mix(in srgb, var(--saathi-deep) 30%, transparent);
+}
+.demo-live { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.demo-live i {
+  flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--saathi-deep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--saathi-deep) 22%, transparent);
+  animation: blink 1.2s ease-in-out infinite;
+}
+.demo-banner #demoStopBtn {
+  flex: none; min-height: 40px; padding: 0 16px;
+  border: 0; border-radius: 999px;
+  background: var(--saathi); color: var(--on-saathi);
+  font: 700 var(--fs-sm)/1 var(--display);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--saathi-deep) 30%, transparent);
+}
+.demo-banner #demoStopBtn:hover { background: var(--saathi-deep); }
+
+/* ============ Start overlay (reopened as Help) ============ */
+.start {
+  position: absolute; inset: 0; z-index: 50;
+  display: flex; overflow-y: auto;
+  padding: 28px 22px 24px;
+  color: var(--on-saathi); text-align: center;
+  background:
+    radial-gradient(55% 30% at 0% 0%, color-mix(in srgb, var(--blush) 22%, transparent), transparent 100%),
+    radial-gradient(55% 30% at 100% 8%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 100%),
+    radial-gradient(80% 40% at 50% 108%, color-mix(in srgb, var(--peach) 16%, transparent), transparent 100%),
+    radial-gradient(circle at 11px 11px, color-mix(in srgb, var(--peach) 13%, transparent) 1.3px, transparent 1.8px) 0 0 / 22px 22px,
+    linear-gradient(175deg, color-mix(in srgb, var(--saathi) 70%, var(--saathi-deep)) 0%, var(--saathi-deep) 70%);
+}
+.start-card { position: relative; margin: auto; width: 100%; max-width: 360px; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 18px; padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--on-saathi) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-saathi) 12%, transparent);
+  font: 800 var(--fs-md)/1 var(--display); color: var(--on-saathi); letter-spacing: .01em;
+}
+.brand-hi { font-weight: 600; color: var(--on-saathi-muted); }
+.brand-mic {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--glow); color: var(--on-glow);
+}
+.brand-mic svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Pitch (phone-sized screens only; on a laptop the side panel carries it) */
+.start-pitch { margin-bottom: 20px; }
+.start .hook { margin: 0 0 16px; font: 800 var(--fs-xl)/1.15 var(--display); color: var(--on-saathi); letter-spacing: -.01em; text-wrap: balance; }
+.start .hook span { display: block; margin-top: 4px; color: var(--glow-soft); }
+
+.start .ba { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: stretch; gap: 2px; text-align: left; }
+.start .ba-card { border-radius: var(--radius); padding: 11px 11px 12px; display: flex; flex-direction: column; gap: 7px; }
+.start .ba-card p { margin: 0; font-size: var(--fs-xs); line-height: 1.3; }
+.start .ba-label { font: 800 var(--fs-xs)/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.start .before {
+  background: color-mix(in srgb, var(--ink) 21%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-saathi) 12%, transparent);
+  color: var(--on-saathi-muted);
+}
+.start .before .ba-label { color: var(--on-saathi-muted); opacity: .85; }
+.start .ba-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.start .ba-chips span {
+  font: 700 var(--fs-xs)/1 var(--display); padding: 4px 6px 3px; border-radius: 6px;
+  background: var(--bg-2); color: var(--muted);
+}
+.start .ba-arrow { display: grid; place-items: center; color: var(--peach); font: 800 var(--fs-lg) var(--display); }
+.start .after {
+  background: var(--card); color: var(--saathi);
+  box-shadow: 0 0 0 3px var(--glow), 0 10px 26px color-mix(in srgb, var(--ink) 39%, transparent);
+}
+.start .after .ba-label { color: var(--green); }
+.start .after p { color: var(--muted); }
+.start .after .ba-say { font: 800 var(--fs-md)/1.2 var(--display); color: var(--saathi); }
+
+/* Saathi greets her */
+.greet { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 22px; text-align: left; }
+.greet-face {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; padding-top: 4px;
+  background: radial-gradient(circle at 35% 30%, var(--glow-soft), var(--glow) 62%);
+  color: var(--saathi-deep); font: 800 var(--fs-lg)/1 var(--display);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow) 22%, transparent), 0 6px 14px color-mix(in srgb, var(--ink) 39%, transparent);
+}
+.greet-bubble {
+  position: relative; flex: 1; margin: 0;
+  padding: 13px 16px 12px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--card); color: var(--saathi);
+  font: 800 var(--fs-lg)/1.25 var(--display);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 36%, transparent);
+}
+.greet-bubble small { margin-top: 5px; font: 500 var(--fs-sm)/1.35 "Mukta", sans-serif; color: var(--muted); }
+
+/* The mic and the "Try it with your voice" bar are ONE button: a soft framed card, mic stacked above the bar */
+.hero { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
+.hero-btn {
+  position: relative; width: 100%; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  padding: 30px 12px 12px; border: 0; border-radius: 34px;
+  background:
+    radial-gradient(60% 55% at 50% 30%, color-mix(in srgb, var(--peach) 16%, transparent), transparent 100%),
+    color-mix(in srgb, var(--on-saathi) 7%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--peach) 28%, transparent);
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+/* rangoli halo behind the mic: dotted rings in gold, slowly turning */
+.hero-btn::before {
+  content: ""; position: absolute; top: 4px; left: 50%;
+  width: 176px; height: 176px; margin-left: -88px; border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--gold) 70%, transparent) 0 3deg, transparent 3deg 10deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 62%, #000 62.5% 64.5%, transparent 65% 71%, #000 71.5% 72.5%, transparent 73%);
+  mask: radial-gradient(circle, transparent 0 62%, #000 62.5% 64.5%, transparent 65% 71%, #000 71.5% 72.5%, transparent 73%);
+  animation: spin 80s linear infinite; pointer-events: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-mic {
+  position: relative; z-index: 1; flex: none;
+  width: 116px; height: 116px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 28%, var(--glow-soft), var(--glow) 60%);
+  color: var(--on-glow);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--glow) 22%, transparent), 0 14px 30px color-mix(in srgb, var(--ink) 45%, transparent), inset 0 -5px 0 color-mix(in srgb, var(--saathi-deep) 12%, transparent);
+  transition: transform .15s;
+}
+.hero-mic svg { width: 52px; height: 52px; fill: currentColor; }
+.hero-mic::before, .hero-mic::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--glow) 75%, transparent);
+  animation: hero-ring 2.4s ease-out infinite; pointer-events: none;
+}
+.hero-mic::after { animation-delay: 1.2s; }
+@keyframes hero-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
+.hero-label {
+  position: relative; z-index: 1; width: 100%;
+  min-height: 66px; padding: 10px 16px 11px;
+  border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glow-soft) 45%, var(--glow)) 0%, var(--glow) 60%);
+  color: var(--on-glow);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 40%, transparent), inset 0 -4px 0 color-mix(in srgb, var(--saathi-deep) 12%, transparent);
+  transition: transform .15s;
+}
+.hero-main { font: 800 var(--fs-lg)/1.1 var(--display); letter-spacing: -.005em; }
+.hero-label small { font: 600 var(--fs-sm)/1.2 "Mukta", sans-serif; color: var(--on-glow); opacity: .82; }
+.hero-btn:hover .hero-mic { transform: translateY(-2px) scale(1.03); }
+.hero-btn:active .hero-mic, .hero-btn:active .hero-label { transform: scale(.97); }
+
+.close-help {
+  display: none; width: 100%; min-height: 60px;
+  border: 0; border-radius: 999px;
+  background: var(--glow); color: var(--on-glow);
+  font: 800 var(--fs-lg)/1 var(--display);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 39%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.start.is-help .hero-btn { display: none; }
+.start.is-help .close-help { display: block; }
+.start.is-help .greet { margin-bottom: 22px; }
+
+/* Second way in: the hands-free demo */
+.start-btn {
+  width: 100%; min-height: 60px; margin: 0 0 16px; padding: 6px 18px 6px 8px;
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--on-saathi) 6%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-saathi-muted) 60%, transparent);
+  color: var(--on-saathi);
+  transition: background .15s;
+}
+.start-btn:hover { background: color-mix(in srgb, var(--on-saathi) 13%, transparent); }
+.demo-play {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--on-saathi); color: var(--saathi);
+}
+.demo-play svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
+.demo-txt { font: 700 var(--fs-md)/1.15 var(--display); }
+.demo-txt small { margin-top: 2px; font: 500 var(--fs-xs)/1.2 "Mukta", sans-serif; color: var(--on-saathi-muted); }
+
+/* Language: segmented control */
+.lang-pick { display: flex; align-items: center; gap: 10px; margin: 0; }
+.lang-pick > span { flex: none; font: 600 var(--fs-sm) "Mukta", sans-serif; color: var(--on-saathi-muted); }
+.start .lang-seg {
+  flex: 1; display: flex; gap: 2px; padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 29%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-saathi) 8%, transparent);
+}
+.start .lang-seg button {
+  flex: 1; min-height: 40px; padding: 0 6px;
+  border: 0; border-radius: 999px;
+  background: transparent; color: var(--on-saathi-muted);
+  font: 700 var(--fs-sm)/1 var(--display);
+  transition: background .15s, color .15s;
+}
+.start .lang-seg button:hover { color: var(--on-saathi); }
+.start .lang-seg button.on { background: var(--card); color: var(--saathi); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 32%, transparent); }
+
+/* Selected language anywhere (the side panel may restyle its own copy) */
+.lang-seg button.on { background: var(--saathi); color: var(--on-saathi); }
+
+/* How to try it (phone-sized screens only) */
+.howto-wrap { margin-top: 16px; text-align: left; }
+.howto-wrap summary {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; cursor: pointer; list-style: none;
+  font: 600 var(--fs-sm) "Mukta", sans-serif; color: var(--on-saathi);
+}
+.howto-wrap summary::-webkit-details-marker { display: none; }
+.howto-wrap summary::after {
+  content: ""; width: 8px; height: 8px; margin-top: -3px;
+  border-right: 2px solid var(--on-saathi-muted); border-bottom: 2px solid var(--on-saathi-muted);
+  transform: rotate(45deg); transition: transform .2s;
+}
+.howto-wrap[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.howto-wrap[open] summary { margin-bottom: 8px; }
+.howto {
+  list-style: none; counter-reset: hs;
+  margin: 0 0 10px; padding: 12px 14px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ink) 23%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-saathi) 8%, transparent);
+  font-size: var(--fs-sm); line-height: 1.4;
+}
+.howto li { counter-increment: hs; position: relative; margin: 6px 0; padding-left: 32px; }
+.howto li::before {
+  content: counter(hs); position: absolute; left: 0; top: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--saathi-soft); color: var(--saathi);
+  font: 800 var(--fs-xs)/23px var(--display); text-align: center;
+}
+.howto b { color: var(--glow-soft); font-weight: 700; }
+.howto-note { margin: 0; font-size: var(--fs-sm); line-height: 1.35; color: var(--on-saathi-muted); text-align: center; }
+
+/* Laptop: the side panel carries the pitch and the how-to, so the phone shows only Saathi */
+@media (min-width: 861px) {
+  .start-pitch, .howto-wrap { display: none; }
+}
+
+/* ============ Phone-sized screens ============ */
+@media (max-width: 860px) {
+  .help-btn { top: calc(10px + env(safe-area-inset-top)); }
+  .demo-banner { top: calc(8px + env(safe-area-inset-top)); }
+
+  /* Compact voice panel so the app keeps most of the screen */
+  .dock { padding: 10px 14px calc(8px + env(safe-area-inset-bottom)); }
+  .say { gap: 10px; }
+  .dock-face { width: 38px; height: 38px; }
+  .face-sa { font-size: var(--fs-md); }
+  .subs { min-height: 0; }
+  .sub-hi { font-size: var(--fs-lg); line-height: 1.25; }
+  .sub-en { font-size: var(--fs-sm); }
+  .heard { margin-top: 6px; font-size: var(--fs-xs); }
+  .chips { margin: 0 -14px; padding: 8px 40px 2px 14px; }
+  .chip { min-height: 44px; padding: 0 16px; font-size: var(--fs-sm); }
+  .sub-en { margin-top: 1px; }
+  .controls { margin-top: 8px; }
+  .mic { width: 64px; height: 64px; }
+  .mic svg { width: 30px; height: 30px; }
+  .kbd, .lang-btn { height: 46px; }
+  .kbd { width: 46px; }
+  .lang-btn { padding: 0 14px; font-size: var(--fs-sm); }
+  .mic-label { margin-top: 4px; }
+  p.nudge { margin-top: 6px; font-size: var(--fs-sm); }
+  .tick { width: 50px; height: 50px; top: -60px; }
+
+  .start { padding: calc(22px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom)); }
+}
+
+/* Short phones: keep the headline, drop the before/after so the mic and demo stay in view */
+@media (max-width: 860px) and (max-height: 700px) {
+  .start .ba { display: none; }
+  .start .hook { margin-bottom: 0; }
+  .start-pitch { margin-bottom: 16px; }
+  .brand { margin-bottom: 14px; }
+  .greet { margin-bottom: 16px; }
+
+  /* short phone: tighter dock */
+  .dock { padding-top: 8px; }
+  .sub-hi { line-height: 1.2; }
+  .chips { padding-top: 6px; }
+  .chip { min-height: 42px; }
+  .controls { margin-top: 6px; }
+  .mic { width: 58px; height: 58px; }
+  .mic svg { width: 27px; height: 27px; }
+  .kbd, .lang-btn { height: 44px; }
+  .kbd { width: 44px; }
+  .mic-label { margin-top: 3px; font-size: var(--fs-xs); }
+  .greet-bubble { font-size: var(--fs-lg); }
+  .hero-btn { padding-top: 22px; gap: 16px; }
+  .hero-mic { width: 96px; height: 96px; }
+  .hero-mic svg { width: 44px; height: 44px; }
+  .hero-btn::before { width: 148px; height: 148px; margin-left: -74px; top: 0; }
+  .hero-label { min-height: 60px; }
+  .hero-main { font-size: var(--fs-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-face::before, .dock-face::after, .eq i, .mic::before, .mic::after, .mic.nudge,
+  .hero-mic::before, .hero-mic::after, .hero-btn::before, .nudge-hand, .demo-live i, .mic-label::before {
+    animation: none !important;
+  }
+  .mic[data-status="listening"] ~ .mic-label::before { opacity: 1; }
+}
+
+/* =====================================================================
+   Light start / help screen: peach & cream (the user's Fresh peach palette),
+   navy text for Saathi, saffron for the one thing to press.
+   ===================================================================== */
+.start {
+  color: var(--ink);
+  background:
+    radial-gradient(60% 32% at 0% 0%, color-mix(in srgb, var(--blush) 55%, transparent), transparent 100%),
+    radial-gradient(55% 30% at 100% 6%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 100%),
+    radial-gradient(90% 45% at 50% 110%, color-mix(in srgb, var(--peach) 70%, transparent), transparent 100%),
+    radial-gradient(circle at 11px 11px, color-mix(in srgb, var(--terracotta) 22%, transparent) 1.2px, transparent 1.7px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #ffe9d8 0%, var(--bg) 55%, #ffe4cf 100%);
+}
+.brand { background: color-mix(in srgb, var(--card) 80%, transparent); box-shadow: 0 2px 10px color-mix(in srgb, var(--saathi-deep) 10%, transparent), inset 0 0 0 1px var(--line); color: var(--saathi); }
+.brand-hi { color: var(--muted); }
+
+.start .hook { color: var(--saathi-deep); }
+.start .hook span { color: var(--saffron-deep); }
+.start .before { background: color-mix(in srgb, var(--card) 70%, transparent); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
+.start .before .ba-label { color: var(--muted); opacity: 1; }
+.start .ba-chips span { background: var(--bg-2); }
+.start .ba-arrow { color: var(--terracotta); }
+.start .after { box-shadow: 0 0 0 3px var(--glow), 0 10px 24px color-mix(in srgb, var(--saathi-deep) 14%, transparent); }
+.start .after .ba-say { color: var(--saathi-deep); }
+
+.greet-face { background: var(--saathi); color: var(--on-saathi); box-shadow: 0 0 0 4px color-mix(in srgb, var(--saathi) 15%, transparent), 0 6px 14px color-mix(in srgb, var(--saathi-deep) 22%, transparent); }
+.greet-bubble { color: var(--saathi-deep); box-shadow: 0 10px 26px color-mix(in srgb, var(--saathi-deep) 13%, transparent), inset 0 0 0 1px var(--line); }
+
+.hero-btn {
+  background:
+    radial-gradient(60% 55% at 50% 30%, color-mix(in srgb, var(--glow-soft) 45%, transparent), transparent 100%),
+    color-mix(in srgb, var(--card) 62%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--peach) 90%, transparent), 0 10px 30px color-mix(in srgb, var(--saathi-deep) 8%, transparent);
+}
+.hero-mic { box-shadow: 0 0 0 6px color-mix(in srgb, var(--glow) 22%, transparent), 0 14px 28px color-mix(in srgb, var(--saffron-deep) 30%, transparent), inset 0 -5px 0 color-mix(in srgb, var(--saffron-deep) 14%, transparent); }
+.hero-label { box-shadow: 0 10px 22px color-mix(in srgb, var(--saffron-deep) 25%, transparent), inset 0 -4px 0 color-mix(in srgb, var(--saffron-deep) 14%, transparent); }
+.close-help { box-shadow: 0 10px 22px color-mix(in srgb, var(--saffron-deep) 25%, transparent); }
+
+.start-btn { background: var(--card); box-shadow: inset 0 0 0 2px var(--saathi), 0 6px 18px color-mix(in srgb, var(--saathi-deep) 8%, transparent); color: var(--saathi-deep); }
+.start-btn:hover { background: var(--saathi-soft); }
+.demo-play { background: var(--saathi); color: var(--on-saathi); }
+.demo-txt small { color: var(--muted); }
+
+.lang-pick > span { color: var(--muted); }
+.start .lang-seg { background: color-mix(in srgb, var(--card) 75%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+.start .lang-seg button { color: var(--muted); }
+.start .lang-seg button:hover { color: var(--ink); }
+.start .lang-seg button.on { background: var(--saathi); color: var(--on-saathi); box-shadow: 0 2px 8px color-mix(in srgb, var(--saathi-deep) 25%, transparent); }
+
+.howto-wrap summary { color: var(--saathi-deep); }
+.howto-wrap summary::after { border-color: var(--muted); }
+.howto { background: color-mix(in srgb, var(--card) 75%, transparent); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+.howto li::before { background: var(--saathi); color: var(--on-saathi); }
+.howto b { color: var(--saathi); }
+.howto-note { color: var(--muted); }
