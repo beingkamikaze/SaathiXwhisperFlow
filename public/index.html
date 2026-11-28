@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saathi · Voice grocery guide</title>
+  <meta name="description" content="Saathi: a Hindi voice guide that helps elderly people who can't read order groceries, and shows them exactly where to tap.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage">
+    <aside class="panel" aria-label="About this demo">
+      <h1>🎙️ Saathi <small>साथी</small></h1>
+      <p class="lede">A Hindi voice guide for elderly people who can't read. She speaks; Saathi finds the cheapest store and shows her exactly where to tap. Works best in Chrome; allow the microphone.</p>
+
+      <h2>Try saying</h2>
+      <ul class="try">
+        <li>“Ek litre doodh chahiye”</li>
+        <li>“Ruko, kaunsa button?”</li>
+        <li>“Nahi” / “Wapas” / “Cancel”</li>
+        <li>“Dawai chahiye” <small>(not in list)</small></li>
+        <li>“Pichli baar jaisa” <small>(repeat order)</small></li>
+      </ul>
+
+      <h2>Where Saathi is</h2>
+      <ol id="stateList" class="states"></ol>
+
+      <h2>What Saathi heard</h2>
+      <ol id="log" class="log"></ol>
+
+      <div class="panel-controls">
+        <label><input type="checkbox" id="enToggle" checked> English subtitles</label>
+        <button type="button" id="resetBtn">Restart</button>
+        <button type="button" id="clearBtn">Clear saved order</button>
+      </div>
+      <p class="voice-name">Voice: <span id="voiceName">loading…</span></p>
+    </aside>
+
+    <main class="phone" aria-label="Phone">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="app" id="app"></div>
+
+      <section class="dock" id="dock" aria-label="Saathi voice guide">
+        <p class="paused-banner" id="pausedBanner" hidden>⏸ रुका हुआ · Paused: say “aage”</p>
+        <div class="subs" aria-live="polite">
+          <p class="sub-hi" id="subHi">नमस्ते!</p>
+          <p class="sub-en" id="subEn"></p>
+        </div>
+        <p class="heard">मैंने सुना · Heard: <span id="heardText">…</span></p>
+        <div class="chips" id="chips"></div>
+        <div class="controls">
+          <button type="button" class="kbd" id="kbdBtn" aria-label="Type instead">⌨️</button>
+          <button type="button" class="mic" id="micBtn" aria-label="Microphone">🎙️</button>
+          <span class="mic-label" id="micLabel"></span>
+        </div>
+        <p class="nudge" id="nudge" hidden>👆 माइक दबाइए और बोलिए · Tap the mic and speak</p>
+        <form class="textform" id="textForm" hidden>
+          <input id="textInput" autocomplete="off" placeholder="Type, e.g. ek litre doodh chahiye">
+          <button type="submit">भेजें</button>
+        </form>
+        <div class="tick" id="tick" aria-hidden="true">✓</div>
+      </section>
+
+      <div class="start" id="start">
+        <div class="start-card">
+          <div class="start-logo">🎙️</div>
+          <h2>साथी <small>Saathi</small></h2>
+          <p>बोलकर सामान मँगवाइए।<br><small>Order groceries just by speaking.</small></p>
+          <button type="button" id="startBtn" class="start-btn">शुरू करें · Start</button>
+          <p class="start-note">Allow the microphone when asked. No microphone? Tap the ⌨️ button or the answer buttons.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
