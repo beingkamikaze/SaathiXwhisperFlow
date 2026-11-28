@@ -67,7 +67,7 @@ Whatever the mode, Saathi understands Hindi, English and Hinglish words in one s
 | "Wapas" / "Cancel" / "Dobara bolo" / "Ruko" … "Aage" | Back one step / cancel after confirming / repeat / pause and resume |
 | "Nahi" at the price check | Reads all stores cheapest first; pick one by name ("FreshNow") |
 | "Dawai chahiye" | "Yeh abhi nahi milta. Kuch aur chahiye?" |
-| "Pichli baar jaisa" | Repeats the last order from the cart (saved in the browser) |
+| "Pichli baar jaisa" / "Same as last time" | Reads out the last order (saved in the browser), checks every app's price again, then guides the order |
 
 The side panel (on a laptop screen) shows the current step and everything Saathi heard, with confidence and how it was understood.
 

@@ -33,13 +33,13 @@ small { display: block; font-size: 0.78em; color: var(--muted); font-weight: 400
   gap: 32px;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 16px;
 }
 
 /* ---------- Side panel (desktop only) ---------- */
 .panel {
   width: 340px;
-  max-height: min(860px, calc(100vh - 48px));
+  max-height: min(920px, calc(100vh - 32px));
   overflow: auto;
   font-size: 14.5px;
   line-height: 1.45;
@@ -82,8 +82,8 @@ small { display: block; font-size: 0.78em; color: var(--muted); font-weight: 400
 /* ---------- Phone ---------- */
 .phone {
   position: relative;
-  width: 400px;
-  height: min(860px, calc(100vh - 48px));
+  width: 430px;
+  height: min(920px, calc(100vh - 32px));
   min-height: 640px;
   background: #fff;
   border-radius: 36px;
@@ -334,3 +334,15 @@ body.no-en .sub-en { display: none; }
 .lang-pick .lang-seg button.on { background: var(--glow); color: #2b2000; }
 .ctl-left { justify-self: start; display: flex; align-items: center; gap: 8px; }
 .lang-btn { border: 1.5px solid #8c88d8; background: rgba(255, 255, 255, .08); color: #fff; border-radius: 999px; padding: 0 12px; height: 40px; font: 700 13px var(--display); white-space: nowrap; }
+
+/* ---------- Confirm card and savings ---------- */
+.confirm-card { display: flex; align-items: center; gap: 14px; border: 2px solid var(--green); background: #effaf2; border-radius: 16px; padding: 14px; }
+.confirm-card > div { flex: 1; }
+.confirm-card b { display: block; font: 800 24px/1.15 var(--display); color: var(--saathi); }
+.confirm-emoji { font-size: 46px; }
+.confirm-qty { flex: none; font: 800 18px var(--display); background: var(--saathi); color: #fff; border-radius: 10px; padding: 6px 10px; }
+.confirm-ask { margin: 12px 0 0; text-align: center; font-weight: 700; color: var(--saathi); }
+.done-saved { width: 100%; background: #e3f5e8; border: 2px solid var(--green); border-radius: 16px; padding: 12px; animation: pop-in .5s ease-out both .2s; }
+.done-saved b { display: block; font: 800 30px/1.1 var(--display); color: var(--green-dark); }
+.done-saved small { color: var(--green-dark); }
+@keyframes pop-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }

@@ -150,10 +150,10 @@ export const pin = () => ({
   en: "Now enter your UPI PIN yourself. I don't see it.",
 });
 export const pinHint = () => ({ hi: 'नंबर वाले बटन से अपना चार अंक का पिन दबाइए।', hg: 'Number wale button se apna chaar ank ka PIN dabaiye.', en: 'Use the number buttons to enter your 4-digit PIN.' });
-export const done = () => ({
-  hi: 'ऑर्डर हो गया! सामान 15 मिनट में आ जाएगा। कुछ और चाहिए तो बोलिए।',
-  hg: 'Order ho gaya! Saamaan 15 minute mein aa jayega. Kuch aur chahiye toh boliye.',
-  en: 'Order placed! It will arrive in 15 minutes. Tell me if you need anything else.',
+export const done = (saved = 0) => ({
+  hi: `ऑर्डर हो गया!${saved > 0 ? ` आज आपने ${saved} रुपये बचाए।` : ''} सामान 15 मिनट में आ जाएगा। कुछ और चाहिए तो बोलिए।`,
+  hg: `Order ho gaya!${saved > 0 ? ` Aaj aapne ${saved} rupaye bachaye.` : ''} Saamaan 15 minute mein aa jayega. Kuch aur chahiye toh boliye.`,
+  en: `Order placed!${saved > 0 ? ` You saved ₹${saved} today.` : ''} It will arrive in 15 minutes. Tell me if you need anything else.`,
 });
 
 export const shabash = () => ({ hi: 'शाबाश!', hg: 'Shabash!', en: 'Well done!' });

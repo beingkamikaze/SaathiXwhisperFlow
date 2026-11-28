@@ -96,7 +96,7 @@ const voice = new Voice({
     if (kind === 'mic') {
       ui.mic(value);
       if (value === 'blocked') {
-        ui.showText(true);
+        // The answer buttons are enough; the ⌨️ button still opens the text box.
         guide.onMicProblem();
       }
     } else if (kind === 'speaking') ui.speaking(value);
@@ -129,7 +129,6 @@ $('#startBtn').addEventListener('click', () => {
   if (voice.sttSupported) voice.start();
   else {
     ui.mic('unsupported');
-    ui.showText(true);
   }
   guide.start();
 });

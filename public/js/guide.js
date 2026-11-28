@@ -46,6 +46,14 @@ const CHIPS = {
   },
 };
 
+/** Rupees saved by ordering from storeId instead of the next cheapest app (0 if it wasn't the cheapest). */
+export function savingFor(order, storeId) {
+  const ranked = rankStores(order);
+  const chosen = ranked.find((r) => r.store.id === storeId)?.total ?? 0;
+  const others = ranked.filter((r) => r.store.id !== storeId).map((r) => r.total);
+  return Math.max(0, Math.min(...others) - chosen);
+}
+
 function savedLang() {
   try {
     const l = localStorage.getItem(LANG_KEY);
@@ -73,6 +81,7 @@ export class Guide {
     this.prevState = null;
     this.gridIds = [];
     this.lang = savedLang();
+    this.speed = 1; // the auto demo raises this; real use stays at Dadi's pace
     this.voice.setListenLang(this.lang === 'en' ? 'en-IN' : 'hi-IN');
   }
 
@@ -96,7 +105,7 @@ export class Guide {
     const v = L.view(line, this.lang);
     this.ui.subtitle(v);
     clearTimeout(this.silenceTimer);
-    const finished = await this.voice.speak(v.speak, { ...opts, lang: v.voice, rate: opts.rate ?? (v.voice === 'en' ? 0.92 : 0.85) });
+    const finished = await this.voice.speak(v.speak, { ...opts, lang: v.voice, rate: (opts.rate ?? (v.voice === 'en' ? 0.92 : 0.85)) * this.speed });
     if (finished) this.armSilence();
     return finished;
   }
@@ -156,7 +165,7 @@ export class Guide {
       case 'ASK_QTY':
         return L.askQty(o.itemId);
       case 'CONFIRM_ITEM':
-        this.shop.showLauncher();
+        this.shop.showConfirm(o);
         return L.confirmItem(o);
       case 'GRID':
         this.shop.showGrid(this.gridIds);
@@ -200,10 +209,12 @@ export class Guide {
       case 'PIN':
         this.shop.showPin(() => this.onPinDone());
         return L.pin();
-      case 'DONE':
-        this.shop.showDone(o);
+      case 'DONE': {
+        const saved = savingFor(o, this.storeId);
+        this.shop.showDone(o, saved);
         this.saveOrder();
-        return L.done();
+        return L.done(saved);
+      }
       case 'CONFIRM_CANCEL':
         return L.cancelAsk();
       case 'CONFIRM_REORDER':
@@ -414,11 +425,10 @@ export class Guide {
         break;
       case 'CONFIRM_REORDER':
         if (p.yes) {
-          const { itemId, productId, packs, storeId } = this.lastOrder;
+          // Same items as last time, but prices change: check every app again before ordering.
+          const { itemId, productId, packs } = this.lastOrder;
           this.order = { itemId, productId, packs };
-          this.storeId = storeId;
-          this.shop.openStoreInstant(storeId, getItem(itemId).search);
-          return this.goto('TAP_CART');
+          return this.goto('COMPARE');
         }
         if (p.no) return this.goto('ASK_ITEM');
         break;

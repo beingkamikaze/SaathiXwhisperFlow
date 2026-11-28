@@ -40,7 +40,7 @@ export class Demo {
   }
 
   async dadiSays(line) {
-    await this.pause(500);
+    await this.pause(300);
     const lang = this.guide.lang;
     const english = lang === 'en';
     const shown = line[lang];
@@ -48,23 +48,23 @@ export class Demo {
     this.ui.heard(shown);
     // Hindi and Hinglish are spoken from the Devanagari line so the Hindi voice pronounces them naturally.
     const spoken = english ? line.en : line.hi;
-    await this.voice.speak(spoken, { rate: 0.8, pitch: 0.75, lang: english ? 'en' : 'hi' });
+    await this.voice.speak(spoken, { rate: 0.95, pitch: 0.75, lang: english ? 'en' : 'hi' });
     if (this.stopped) throw new Error('stopped');
     this.guide.handleInput([{ text: spoken, confidence: 1 }], 'demo');
   }
 
   async tapGlowing() {
-    await this.pause(700);
+    await this.pause(400);
     const el = document.querySelector('#app .s-target');
     if (!el) throw new Error('nothing to tap');
     el.classList.add('strong');
-    await this.pause(500);
+    await this.pause(350);
     el.click();
   }
 
   async typePin() {
     for (const d of ['1', '2', '3', '4']) {
-      await this.pause(350);
+      await this.pause(250);
       document.querySelector(`#app [data-tap="pin-${d}"]`)?.click();
     }
   }
@@ -75,6 +75,7 @@ export class Demo {
     this.stopped = false;
     this.ui.demo(true);
     const g = this.guide;
+    g.speed = 1.25; // faster than real use, so the demo fits a judge's attention span
     try {
       g.reset();
       await this.waitIdle('ASK_ITEM');
@@ -103,6 +104,7 @@ export class Demo {
       if (e.message !== 'stopped') this.ui.log({ note: `auto demo stopped: ${e.message}` });
     } finally {
       this.running = false;
+      this.guide.speed = 1;
       this.ui.demo(false);
     }
   }

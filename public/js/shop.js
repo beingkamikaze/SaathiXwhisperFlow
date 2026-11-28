@@ -76,6 +76,27 @@ export class Shop {
       </div>`);
   }
 
+  /** What Saathi heard, as a card: so "do kilo aata" is visibly 2 × 1 kg before anything happens. */
+  showConfirm(order) {
+    const item = getItem(order.itemId);
+    const p = getProduct(order.productId);
+    this.render(`${this.launcherHtml()}
+      <div class="sheet-backdrop">
+        <div class="sheet confirm-sheet">
+          <p class="sheet-title">👂 मैंने सुना <small>Saathi heard</small></p>
+          <div class="confirm-card">
+            <span class="confirm-emoji">${item.emoji}</span>
+            <div>
+              <b>${orderHi(order)}</b>
+              <small>${orderEn(order)}</small>
+            </div>
+            <span class="confirm-qty">${order.packs} × ${p.size}</span>
+          </div>
+          <p class="confirm-ask">सही है? बोलिए “हाँ” या “नहीं” <small>Is that right? Say “yes” or “no”</small></p>
+        </div>
+      </div>`);
+  }
+
   showGrid(itemIds) {
     const cards = itemIds.map((id) => {
       const it = getItem(id);
@@ -247,12 +268,16 @@ export class Shop {
     });
   }
 
-  showDone(order) {
+  showDone(order, saved = 0) {
     const total = priceFor(order, this.storeId);
+    const savings = saved > 0
+      ? `<div class="done-saved"><b>आज आपने ₹${saved} बचाए!</b><small>You saved ₹${saved} today by ordering from the cheapest app</small></div>`
+      : '';
     this.render(`
       <section class="done">
         <div class="done-tick">✓</div>
-        <h2>ऑर्डर हो गया!<small>Order placed</small></h2>
+        <h2>ऑर्डर हो गया!<small>Order placed, all by herself</small></h2>
+        ${savings}
         <p class="done-eta">🛵 15 मिनट में पहुँचेगा · Arriving in 15 min</p>
         <div class="done-card"><span>${getItem(order.itemId).emoji}</span><div><b>${orderHi(order)}</b><small>${orderEn(order)} · ${getStore(this.storeId).name}</small></div><b>₹${total}</b></div>
         <button class="cta" data-tap="new-order">नया ऑर्डर · New order</button>
