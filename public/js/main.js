@@ -120,6 +120,7 @@ function begin() {
   $('#helpBtn').hidden = false;
   $('#start').classList.add('is-help'); // reopened as Help: "Close and continue" replaces the big mic
   $('#howtoDetails').open = true; // when reopened as Help, show the steps straight away
+  $('#panelMore').open = true; // the live console is only interesting once Saathi is running
 }
 
 $('#closeHelpBtn').addEventListener('click', () => {

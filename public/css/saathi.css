@@ -580,12 +580,7 @@ p.nudge {
    ===================================================================== */
 .start {
   color: var(--ink);
-  background:
-    radial-gradient(60% 32% at 0% 0%, color-mix(in srgb, var(--blush) 55%, transparent), transparent 100%),
-    radial-gradient(55% 30% at 100% 6%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 100%),
-    radial-gradient(90% 45% at 50% 110%, color-mix(in srgb, var(--peach) 70%, transparent), transparent 100%),
-    radial-gradient(circle at 11px 11px, color-mix(in srgb, var(--terracotta) 22%, transparent) 1.2px, transparent 1.7px) 0 0 / 22px 22px,
-    linear-gradient(180deg, #ffe9d8 0%, var(--bg) 55%, #ffe4cf 100%);
+  background: linear-gradient(180deg, #fff1e4 0%, var(--bg) 60%);
 }
 .brand { background: color-mix(in srgb, var(--card) 80%, transparent); box-shadow: 0 2px 10px color-mix(in srgb, var(--saathi-deep) 10%, transparent), inset 0 0 0 1px var(--line); color: var(--saathi); }
 .brand-hi { color: var(--muted); }
@@ -602,12 +597,8 @@ p.nudge {
 .greet-face { background: var(--saathi); color: var(--on-saathi); box-shadow: 0 0 0 4px color-mix(in srgb, var(--saathi) 15%, transparent), 0 6px 14px color-mix(in srgb, var(--saathi-deep) 22%, transparent); }
 .greet-bubble { color: var(--saathi-deep); box-shadow: 0 10px 26px color-mix(in srgb, var(--saathi-deep) 13%, transparent), inset 0 0 0 1px var(--line); }
 
-.hero-btn {
-  background:
-    radial-gradient(60% 55% at 50% 30%, color-mix(in srgb, var(--glow-soft) 45%, transparent), transparent 100%),
-    color-mix(in srgb, var(--card) 62%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--peach) 90%, transparent), 0 10px 30px color-mix(in srgb, var(--saathi-deep) 8%, transparent);
-}
+.hero-btn { background: transparent; box-shadow: none; }
+.hero-btn::before { display: none; } /* no spinning dotted ring: the mic's own pulse is enough */
 .hero-mic { box-shadow: 0 0 0 6px color-mix(in srgb, var(--glow) 22%, transparent), 0 14px 28px color-mix(in srgb, var(--saffron-deep) 30%, transparent), inset 0 -5px 0 color-mix(in srgb, var(--saffron-deep) 14%, transparent); }
 .hero-label { box-shadow: 0 10px 22px color-mix(in srgb, var(--saffron-deep) 25%, transparent), inset 0 -4px 0 color-mix(in srgb, var(--saffron-deep) 14%, transparent); }
 .close-help { box-shadow: 0 10px 22px color-mix(in srgb, var(--saffron-deep) 25%, transparent); }
@@ -629,3 +620,15 @@ p.nudge {
 .howto li::before { background: var(--saathi); color: var(--on-saathi); }
 .howto b { color: var(--saathi); }
 .howto-note { color: var(--muted); }
+
+/* Start screen, flattened: Saathi's speech bubble and the buttons are the only shapes. */
+.brand { background: none; box-shadow: none; padding: 0; }
+.greet-bubble { box-shadow: inset 0 0 0 1px var(--line); }
+.hero-label { box-shadow: 0 6px 16px color-mix(in srgb, var(--saffron-deep) 22%, transparent); }
+.start .lang-seg { background: var(--bg-2); box-shadow: none; }
+.start .lang-seg button.on { box-shadow: none; }
+/* Phone-width pitch: text, not two little cards */
+.start .before, .start .after { background: none; box-shadow: none; padding: 0; }
+.start .ba-label { letter-spacing: 0; text-transform: none; font-size: var(--fs-sm); }
+.start .before .ba-label { color: var(--muted); }
+.start .after .ba-label { color: var(--saathi); }

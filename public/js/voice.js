@@ -45,6 +45,8 @@ export class Voice {
   /** Speaks text. Resolves true if it finished, false if it was cut off by cancel() or a newer line. */
   speak(text, { rate = 0.85, pitch = 1, lang = 'hi' } = {}) {
     if (!this.ttsSupported) return Promise.resolve(true);
+    // One voice at a time: a new line replaces whatever is still playing instead of queuing behind it.
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     const id = ++this.speakId;
     this.speaking = true;
     this.lastText = text;
