@@ -20,6 +20,7 @@ const ui = {
   },
   heard(text) {
     $('#heardText').textContent = text ? `“${text}”` : '…';
+    $('#heardText').parentElement.classList.toggle('is-empty', !text); // visual only: compact dock hides an empty "Heard"
   },
   chips(list) {
     $('#chips').replaceChildren(...list.map((label) => {
@@ -117,14 +118,19 @@ function begin() {
   started = true;
   voice.initTTS();
   $('#helpBtn').hidden = false;
-  $('#startBtn').textContent = '✓ Close and continue';
+  $('#start').classList.add('is-help'); // reopened as Help: "Close and continue" replaces the big mic
   $('#howtoDetails').open = true; // when reopened as Help, show the steps straight away
+  $('#panelMore').open = true; // the live console is only interesting once Saathi is running
 }
+
+$('#closeHelpBtn').addEventListener('click', () => {
+  $('#start').hidden = true;
+});
 
 // "Try it yourself": real voice (or the answer buttons if there is no mic).
 $('#startBtn').addEventListener('click', () => {
   $('#start').hidden = true;
-  if (started) return; // reopened as Help: just close it
+  if (started) return;
   begin();
   if (voice.sttSupported) voice.start();
   else {

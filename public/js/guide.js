@@ -227,6 +227,8 @@ export class Guide {
   async runSearch() {
     const flow = this.flow;
     await this.shop.openAndSearch(this.storeId, getItem(this.order.itemId).search);
+    // Let "opening the store…" finish first, or the next instruction talks over it.
+    while (this.voice.speaking && flow === this.flow) await new Promise((r) => setTimeout(r, 100));
     if (flow === this.flow) this.goto('TAP_ADD');
   }
 

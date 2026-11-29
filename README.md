@@ -38,10 +38,10 @@ No API keys, no `.env` and no backend are needed. `.env.example` only shows the 
 
 **Live:** https://saathixwhisperflow.vercel.app (open in Chrome, sound on)
 
-The start screen shows the problem in one line and a before/after, then offers two ways in:
+Saathi greets you on the phone and offers two ways in (on a laptop, the problem and a before/after sit in the side panel; on a phone they sit above the greeting):
 
-- **▶ Watch the 1-minute demo** (the main button): hands-free, see below.
-- **🎙️ Try it with your voice:** allow the microphone, say *"Ek litre doodh chahiye"*, then *"Haan"* twice, tap each glowing button, say *"Haan"* at the total and type any 4 digits as the PIN. No mic, or no Hindi? Tap the answer buttons above the mic instead.
+- **🎙️ The big mic (Try it with your voice):** allow the microphone, say *"Ek litre doodh chahiye"*, then *"Haan"* twice, tap each glowing button, say *"Haan"* at the total and type any 4 digits as the PIN. No mic, or no Hindi? Tap the answer buttons above the mic instead.
+- **▶ Watch the 1-minute demo:** hands-free, see below.
 - **How the demo works:** about one minute, hands-free. It speaks Dadi's lines aloud, feeds them to Saathi exactly as speech would arrive, and taps each glowing button, through to the order placed. "Stop and try it myself" hands over at the current step.
 
 The **? Help** button brings the steps back at any time.
@@ -99,7 +99,10 @@ with side states `GRID` (picture fallback), `PICK_STORE`, `CONFIRM_CANCEL` and `
 ```
 public/
   index.html        page: side panel, phone frame, Saathi dock
-  styles.css        large type, high contrast, glow and dim highlight
+  css/base.css      design tokens (Fresh Peach & Saffron palette), phone frame, glow and dim highlight
+  css/page.css      desktop side panel for judges
+  css/shop.css      mock grocery app screens
+  css/saathi.css    Saathi's voice dock and start/help screen
   js/data.js        fictional stores, items (with accent variants) and prices
   js/nlu.js         transliteration, canonical spelling, fuzzy matching, parsing
   js/lines.js       everything Saathi says, in Hindi and English
