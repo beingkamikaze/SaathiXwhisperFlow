@@ -76,10 +76,6 @@ export class Shop {
         <div class="appgrid appgrid-extras">
           ${extras.map(([e, n]) => `<div class="appicon" data-tap="app-other"><span class="icon plain">${e}</span><span class="appname">${n}</span></div>`).join('')}
         </div>
-        <p class="launcher-note">
-          <span class="ln-mic">${ICON.mic}</span>
-          <span>साथी आपके ऐप्स के ऊपर चल रहा है<small>Saathi runs on top of the apps you already have</small></span>
-        </p>
       </div>`;
   }
 
@@ -92,7 +88,6 @@ export class Shop {
       <div class="sheet-backdrop">
         <div class="sheet">
           <div class="sheet-bar">
-            <span class="sheet-badge"><span class="sheet-badge-dot"></span>साथी · Saathi</span>
             <p class="sheet-title"><span class="sheet-icon">${icon}</span><span>${titleHi}<small>${titleEn}</small></span></p>
           </div>
           <div class="sheet-body">${body}</div>
